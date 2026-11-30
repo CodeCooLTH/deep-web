@@ -66,6 +66,24 @@ export const SHOP_LOCK_REASON = {
   QUOTA_EXCEEDED_ADMIN_COUNT: 'QUOTA_EXCEEDED_ADMIN_COUNT',
 } as const
 
+/**
+ * ข้อความไทยของ 403 SHOP_LOCKED ตามสาเหตุที่ร้านถูกล็อก — ส่งใน `message` ให้จอแสดงแทน
+ * "ไม่สำเร็จ กรุณาลองใหม่" (prod 2026-11-30: ลองใหม่กี่ครั้งก็ไม่ผ่าน ผู้ขายไม่รู้ว่าต้องเติมเครดิต)
+ */
+export function shopLockedMessage(reason: string | null | undefined): string {
+  switch (reason) {
+    case SHOP_LOCK_REASON.RENEWAL_FAILED:
+      return 'เครดิตไม่พอต่ออายุแพ็กเกจธุรกิจ ร้านจึงถูกล็อกชั่วคราว กรุณาเติมเครดิตแล้วเปิดใช้แพ็กเกจอีกครั้ง'
+    case SHOP_LOCK_REASON.OWNER_CANCELLED_PACKAGE:
+      return 'แพ็กเกจธุรกิจถูกยกเลิก ร้านจึงถูกล็อกชั่วคราว กรุณาสมัครแพ็กเกจใหม่เพื่อใช้งานต่อ'
+    case SHOP_LOCK_REASON.QUOTA_EXCEEDED_BUSINESS_COUNT:
+    case SHOP_LOCK_REASON.QUOTA_EXCEEDED_ADMIN_COUNT:
+      return 'ร้านนี้เกินโควตาของแพ็กเกจปัจจุบัน จึงถูกล็อกชั่วคราว กรุณาอัปเกรดแพ็กเกจเพื่อใช้งานต่อ'
+    default:
+      return 'ร้านนี้ถูกล็อกชั่วคราวตามสถานะแพ็กเกจ กรุณาตรวจสอบแพ็กเกจธุรกิจ'
+  }
+}
+
 export const SHOP_DELETE_REASON = {
   OWNER_DELETED: 'OWNER_DELETED',
   PACKAGE_LAPSED: 'PACKAGE_LAPSED',
