@@ -18,6 +18,7 @@ import { OutOfStockError } from "@/services/inventory-stock.service";
 import { prisma } from "@/lib/prisma";
 import { sessionUserId } from "@/lib/session-user";
 import { ORDER_DATE_OUT_OF_WINDOW_MESSAGE } from "@/lib/order-date-window";
+import { shopLockedMessage } from "@/lib/business-package";
 
 export async function GET(request: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -77,7 +78,7 @@ export async function POST(request: NextRequest) {
   const gate = await requireShopCapability(session, "O2s", { shopId: requestedShopId });
   if (!gate.ok) return gate.response;
   const active = gate.active;
-  if (active.locked) return NextResponse.json({ error: "SHOP_LOCKED" }, { status: 403 });
+  if (active.locked) return NextResponse.json({ error: "SHOP_LOCKED", message: shopLockedMessage(active.lockReason) }, { status: 403 });
   const shop = active.shop;
 
   const parsed = v.safeParse(CreateOrderSchema, body);

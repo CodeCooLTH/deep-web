@@ -13,6 +13,7 @@ import { prisma } from "@/lib/prisma";
 import { sendSms, consumeSmsQuota } from "@/lib/sms";
 import { WALLET_REASON } from "@/lib/inventory-addon";
 import { MOBILE_PHONE_RE } from '@/lib/phone'
+import { shopLockedMessage } from "@/lib/business-package";
 
 // RC-4: daily SMS cap ต่อ shop ~200 SMS/วัน (DB-layer — นับ WalletTransaction DEDUCT วันนี้)
 // spec กำหนด: DB-layer count ที่แยกจาก in-memory hourly burst; ceiling cost-exposure
@@ -94,7 +95,7 @@ export async function POST(
   if (!gate.ok) return gate.response;
   const active = gate.active;
   if (active.locked) {
-    return NextResponse.json({ error: "SHOP_LOCKED" }, { status: 403 });
+    return NextResponse.json({ error: "SHOP_LOCKED", message: shopLockedMessage(active.lockReason) }, { status: 403 });
   }
   const shop = active.shop;
 

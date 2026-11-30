@@ -14,6 +14,7 @@ import { requireShopCapability } from "@/lib/shop-capability";
 import { can } from "@/lib/shop-permissions";
 import { isBillingOnlyFor } from "@/lib/order-role-rules";
 import { forbiddenRoleResponse } from "@/lib/forbidden-role";
+import { shopLockedMessage } from "@/lib/business-package";
 
 export async function GET(request: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -70,7 +71,7 @@ export async function POST(request: NextRequest) {
   const gate = await requireShopCapability(session, "P2");
   if (!gate.ok) return gate.response;
   const active = gate.active;
-  if (active.locked) return NextResponse.json({ error: "SHOP_LOCKED" }, { status: 403 });
+  if (active.locked) return NextResponse.json({ error: "SHOP_LOCKED", message: shopLockedMessage(active.lockReason) }, { status: 403 });
   const shop = active.shop;
 
   const body = await request.json();
