@@ -133,7 +133,7 @@ esac
 case "$file" in
   */src/lib/fonts.ts) : ;;
   */src/*)
-    m=$(scan "['\"]?(Anuphan|Sarabun)['\"]?[^/]*(,|;|$)" | grep -iE "font|family" | grep -vE "^[0-9]+:\s*(//|\*|/\*)" || true)
+    m=$(scan "['\"]?(Anuphan|Sarabun)['\"]?[^/]*(,|;|$)" | grep -iE "font|family" | grep -vE "//|/\*|^[0-9]+:\s*\*" || true)
     [ -n "$m" ] && add "[HR5] พิมพ์ชื่อฟอนต์ตรง — ใช้ FONT_STACK จาก @/lib/fonts (JS) หรือ var(--font-latin), var(--font-thai) (CSS) (docs/conventions/sarabun-font.md):
 $m"
     ;;

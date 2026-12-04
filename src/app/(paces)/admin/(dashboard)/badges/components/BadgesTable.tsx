@@ -234,8 +234,8 @@ const BadgesTable = ({ rows }: BadgesTableProps) => {
       <span
         className={
           typeFilter === value
-            ? 'text-[10px] font-semibold bg-white/20 px-1.5 py-0.5 rounded'
-            : 'text-[10px] font-semibold bg-default-100 text-default-500 px-1.5 py-0.5 rounded'
+            ? 'text-2xs font-semibold bg-white/20 px-1.5 py-0.5 rounded'
+            : 'text-2xs font-semibold bg-default-100 text-default-500 px-1.5 py-0.5 rounded'
         }
       >
         {count}
