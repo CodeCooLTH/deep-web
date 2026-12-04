@@ -1,14 +1,14 @@
 ---
 title: "SRS — 00098 แพ็กเกจรายร้าน · ช่วง A (แจ้งเตือนใกล้หมดอายุ)"
 owner: shinobu22
-status: draft
+status: approved
 module: M00098-PerShopPackageBilling
 version: "0.1"
 created: 2026-12-04
 related: ["[[PRD]]", "[[BRD]]", "[[DATABASE]]", "../../scope/2026-12-04-00098-per-shop-package-billing-scope-baseline"]
 ---
 
-> **สถานะ:** Draft — รออนุมัติ · ครอบเฉพาะ **ช่วง A** (M-14, scope S-1..S-3) · ช่วง B เขียนเพิ่มในไฟล์นี้ภายหลัง
+> **สถานะ:** Approved 2026-12-04 · ครอบเฉพาะ **ช่วง A** (M-14, scope S-1..S-3) · ช่วง B เขียนเพิ่มในไฟล์นี้ภายหลัง
 > **กำหนดขึ้น prod:** ก่อน 2026-12-23 (D-7 ของร้าน BT ที่หมดอายุ 2026-12-30)
 
 # SRS ช่วง A — แจ้งเตือนแพ็กเกจใกล้หมดอายุ / หมดอายุ / ก่อนลบ
