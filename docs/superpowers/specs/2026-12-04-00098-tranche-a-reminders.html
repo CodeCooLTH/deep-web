@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00098 ช่วง A · แจ้งเตือนแพ็กเกจใกล้หมดอายุ — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+/* token: .impeccable/design.json + DESIGN.md (Paces seller) · primary #236dc9 — ม่วง #7367F0 สงวนให้ buyer */
+:root{
+  --primary:#236dc9; --primary-ink:#1e3a8a; --primary-5:rgb(35 109 201/.05); --primary-15:rgb(35 109 201/.15);
+  --success:#02bc9c; --success-ink:#065f46; --success-15:rgb(2 188 156/.15);
+  --warning:#f9bf59; --warning-ink:#92400e; --warning-15:rgb(249 191 89/.2);
+  --danger:#f7577e; --danger-ink:#7f1d1d; --danger-10:rgb(247 87 126/.10); --danger-15:rgb(247 87 126/.15);
+  --body:#f6f7fb; --card:#fff; --text:#4c4c5c; --heading:#2b2f3a; --muted:#5f6373;
+  --border:#e7e9eb; --border-strong:#d5d8dd; --light:#eef0f4;
+  --shadow:0 1px 4px rgba(130,143,163,.15); --r:4px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Anuphan,system-ui,sans-serif;background:#e9ebf0;color:var(--text);font-size:14px;line-height:1.5}
+iconify-icon{display:inline-block;vertical-align:-0.15em}
+
+/* viewer chrome (ไม่ใช่ UI ของระบบ) */
+.viewer{padding:24px}
+.viewer h1{font-size:22px;color:var(--heading);margin:0 0 4px}
+.viewer>p{margin:0 0 12px;color:var(--muted);max-width:1100px}
+.sec{background:#fff;border-radius:8px;padding:16px 20px;margin:24px 0 12px}
+.sec h2{margin:0 0 4px;font-size:18px;color:var(--heading)}
+.sec p{margin:0;color:var(--muted)}
+.chg{display:inline-flex;gap:4px;align-items:center;font-size:12px;background:var(--success-15);color:var(--success-ink);border-radius:4px;padding:1px 8px;font-weight:600}
+.same{display:inline-flex;gap:4px;align-items:center;font-size:12px;background:var(--light);color:var(--heading);border-radius:4px;padding:1px 8px;font-weight:600}
+.frames{display:flex;gap:20px;align-items:flex-start;overflow-x:auto;padding-bottom:10px}
+.fcol{flex:none}
+.flabel{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.frame{container-type:inline-size;background:var(--body);border:1px solid #cfd3da;border-radius:10px;padding:16px;min-height:120px}
+.f390{width:390px}.f834{width:834px}.f1440{width:1440px}
+
+/* topbar */
+.topbar{display:flex;align-items:center;gap:12px;background:#fff;box-shadow:var(--shadow);border-radius:var(--r);padding:10px 16px;position:relative}
+.topbar .brand{font-weight:700;color:var(--heading)}
+.topbar .sp{flex:1}
+.bellbtn{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--heading);font-size:22px}
+.bellbtn .dot{position:absolute;top:4px;right:4px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 5px;line-height:16px}
+.avatar{width:32px;height:32px;border-radius:999px;background:var(--light);display:grid;place-items:center;color:var(--muted)}
+
+/* dropdown (copy โครง NotificationDropdownPeople) */
+.dd{background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(43,47,58,.15);width:320px;margin:8px 0 0 auto}
+@container (max-width:500px){.dd{width:100%}}
+.dd-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+.dd-h h6{margin:0;font-size:16px;font-weight:600;color:var(--heading)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.b-danger{background:var(--danger-15);color:var(--danger-ink)}
+.dd-a{display:flex;justify-content:flex-end;padding:6px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--primary)}
+.item{display:flex;gap:12px;padding:12px 18px;text-align:left;width:100%;border:0;background:none;font:inherit;cursor:pointer}
+.item.unread{background:var(--primary-5);border-radius:8px}
+.ic{flex:none;width:36px;height:36px;border-radius:999px;background:var(--light);display:grid;place-items:center;font-size:18px}
+.ic.warn{color:var(--warning-ink)}.ic.dang{color:var(--danger)}.ic.prim{color:var(--primary)}
+.it{flex:1;min-width:0;color:#8a8e9c}
+.it b{display:block;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .body{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .body.clamp2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.it small{font-size:12px}
+
+/* page */
+.ph{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.ph h4{margin:0;font-size:18px;color:var(--heading)}
+.ph .bc{font-size:12px;color:var(--muted)}
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:500;margin-bottom:16px}
+.banner .l{display:flex;gap:8px;align-items:flex-start}
+.banner.warn{background:var(--warning-15);border:1px solid rgb(249 191 89/.35);color:var(--warning-ink)}
+.banner.dang{background:var(--danger-10);border:1px solid rgb(247 87 126/.25);color:var(--danger-ink)}
+.banner a{font-weight:700;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:8px 14px;font:inherit;font-weight:500;border:0;min-height:40px}
+.btn-primary{background:var(--primary);color:#fff}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-h{padding:14px 18px;border-bottom:1px dashed var(--border);font-weight:600;color:var(--heading)}
+.card-b{padding:16px 18px;color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@container (min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
+.skel{height:10px;background:var(--light);border-radius:4px;margin:8px 0}
+
+/* phone push */
+.lock{background:linear-gradient(160deg,#2b3550,#121726);border-radius:28px;padding:56px 14px 28px;color:#fff;min-height:520px}
+.lock .time{text-align:center;font-size:56px;font-weight:300;line-height:1}
+.lock .date{text-align:center;font-size:15px;opacity:.85;margin-bottom:28px}
+.push{background:rgba(255,255,255,.88);color:#111;border-radius:16px;padding:10px 12px;margin-bottom:8px;backdrop-filter:blur(8px)}
+.push .ph2{display:flex;align-items:center;gap:6px;font-size:12px;color:#555}
+.push .ph2 .app{width:18px;height:18px;border-radius:5px;background:var(--primary);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.push .ph2 .t{margin-left:auto}
+.push b{display:block;font-size:14px;margin-top:2px}
+.push span{font-size:14px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.na{display:grid;place-items:center;color:var(--muted);font-size:13px;min-height:160px;text-align:center}
+</style>
+</head>
+<body>
+<div class="viewer">
+  <h1>00098 ช่วง A — แจ้งเตือนแพ็กเกจใกล้หมดอายุ</h1>
+  <p>ตัวอย่างร้าน "BT premium auto xenon พุทธมณฑลสาย3" หมดอายุ 30 ธ.ค. 2569 · ทุกจอแสดง 3 ขนาด (มือถือ 390 · แท็บเล็ต 834 · เดสก์ท็อป 1440) · ข้อความแจ้งเตือนไม่มีตัวเลขเงิน (SRS §4) ตัวเลขอยู่บนป้ายในหน้าเว็บ "ธุรกิจ" เท่านั้น</p>
+
+  <div class="sec">
+    <h2>1. กระดิ่งการแจ้งเตือน <span class="chg">ใหม่: kind package_expiry</span></h2>
+    <p>รายการใหม่ใช้โครงเดิมของกระดิ่ง · ไอคอนสามเหลี่ยมเตือน (สีส้ม = ใกล้หมด · สีแดง = หมดแล้ว/จะถูกลบ) · ข้อความแสดง 2 บรรทัดแทนตัดบรรทัดเดียว เพื่อไม่ให้วันที่ถูกตัดหาย · แตะแล้วไปหน้า "ธุรกิจ"</p>
+  </div>
+  <div class="frames" data-tpl="bell"></div>
+
+  <div class="sec">
+    <h2>2. Push ในแอปผู้ขาย <span class="chg">ใหม่</span></h2>
+    <p>หัวข้อ = ชื่อร้าน · ไม่มีราคา ไม่มีคำว่าจ่าย (App Store 3.1.1) · แตะแล้วเปิดแอปที่หน้าสถานะ (ในแอป หน้า "ธุรกิจ" ถูกพาออกไปหน้าแรกตามด่านเดิม)</p>
+  </div>
+  <div class="frames" data-tpl="push"></div>
+
+  <div class="sec">
+    <h2>3. ป้ายบนหน้า "ธุรกิจ" บนเว็บ <span class="chg">เปลี่ยน: เริ่มเตือนที่ 7 วัน (เดิม 3)</span> <span class="same">ป้ายแดง: คงเดิม</span></h2>
+    <p>ป้ายส้มขึ้นเมื่อเหลือ ≤ 7 วันและยอดในกระเป๋าไม่พอต่ออายุ · มียอดที่ขาด + ลิงก์ "เติมเงิน" · ป้ายแดงตอนล็อกใช้ของเดิม (มีปุ่ม "เปิดใช้งานอีกครั้ง" และนับถอยหลังก่อนลบ) · ทั้งสองป้ายไม่แสดงในแอปมือถือ</p>
+  </div>
+  <div class="frames" data-tpl="page"></div>
+</div>
+
+<template id="bell">
+  <div class="topbar">
+    <span class="brand">Deep ผู้ขาย</span><span class="sp"></span>
+    <span class="bellbtn" aria-label="การแจ้งเตือน"><iconify-icon icon="tabler:bell"></iconify-icon><span class="dot">4</span></span>
+    <span class="avatar"><iconify-icon icon="tabler:user"></iconify-icon></span>
+  </div>
+  <div class="dd" role="dialog" aria-label="การแจ้งเตือน">
+    <div class="dd-h"><h6>การแจ้งเตือน</h6><span class="badge b-danger">4 ใหม่</span></div>
+    <div class="dd-a"><iconify-icon icon="solar:check-read-line-duotone"></iconify-icon>&nbsp;อ่านทั้งหมด</div>
+    <button class="item unread"><span class="ic warn"><iconify-icon icon="tabler:alert-triangle"></iconify-icon></span>
+      <span class="it"><b>BT premium auto xenon พุทธมณฑลสาย3</b><span class="body clamp2">แพ็กเกจหมดอายุในอีก 7 วัน (30 ธ.ค. 2569) แตะเพื่อดูรายละเอียด</span><small>เมื่อสักครู่</small></span></button>
+    <button class="item unread"><span class="ic warn"><iconify-icon icon="tabler:alert-triangle"></iconify-icon></span>
+      <span class="it"><b>BT Premium - สุขสวัสดิ์</b><span class="body clamp2">แพ็กเกจหมดอายุพรุ่งนี้ (30 ธ.ค. 2569) แตะเพื่อดูรายละเอียด</span><small>2 ชั่วโมงที่แล้ว</small></span></button>
+    <button class="item unread"><span class="ic dang"><iconify-icon icon="tabler:alert-triangle"></iconify-icon></span>
+      <span class="it"><b>BT Premium - คลอง 4 ธัญบุรี</b><span class="body clamp2">ระบบหมดอายุแล้ว ร้านใช้งานไม่ได้จนกว่าจะต่ออายุ</span><small>เมื่อวาน</small></span></button>
+    <button class="item unread"><span class="ic dang"><iconify-icon icon="tabler:alert-triangle"></iconify-icon></span>
+      <span class="it"><b>ร้านตัวอย่าง</b><span class="body clamp2">ร้านจะถูกลบในอีก 7 วัน (7 ม.ค. 2570) ถ้ายังไม่ต่ออายุ</span><small>เมื่อวาน</small></span></button>
+    <button class="item"><span class="ic prim"><iconify-icon icon="tabler:message-circle"></iconify-icon></span>
+      <span class="it"><b>ข้อความใหม่จากลูกค้า</b><span class="body">สนใจไฟหน้า LED รุ่น…</span><small>2 วันที่แล้ว</small></span></button>
+  </div>
+</template>
+
+<template id="push">
+  <div class="lock">
+    <div class="time">03:00</div>
+    <div class="date">วันพุธที่ 23 ธันวาคม</div>
+    <div class="push"><div class="ph2"><span class="app">D</span>Deep ผู้ขาย<span class="t">ตอนนี้</span></div>
+      <b>BT premium auto xenon พุทธมณฑลสาย3</b><span>แพ็กเกจหมดอายุในอีก 7 วัน (30 ธ.ค. 2569) แตะเพื่อดูรายละเอียด</span></div>
+    <div class="push"><div class="ph2"><span class="app">D</span>Deep ผู้ขาย<span class="t">ตอนนี้</span></div>
+      <b>BT Premium - สุขสวัสดิ์</b><span>แพ็กเกจหมดอายุในอีก 7 วัน (30 ธ.ค. 2569) แตะเพื่อดูรายละเอียด</span></div>
+  </div>
+  <p class="note">เวลา 03:00 = เวลาที่ระบบส่งรายวัน · เจ้าของ 2 คนของร้านได้เหมือนกัน</p>
+</template>
+
+<template id="page">
+  <div class="topbar"><span class="brand">Deep ผู้ขาย</span><span class="sp"></span><span class="bellbtn"><iconify-icon icon="tabler:bell"></iconify-icon></span><span class="avatar"><iconify-icon icon="tabler:user"></iconify-icon></span></div>
+  <div class="ph"><h4>ธุรกิจ</h4><span class="bc">หน้าหลัก › ธุรกิจ</span></div>
+  <div class="banner warn" role="alert">
+    <span class="l"><iconify-icon icon="tabler:alert-triangle" style="font-size:20px"></iconify-icon><span>ยอดเงินอาจไม่พอสำหรับรอบต่ออายุแพ็กเกจวันที่ 30 ธ.ค. 2569 (ขาดอีก ฿1,299)</span></span>
+    <a href="#">เติมเงิน →</a>
+  </div>
+  <div class="banner dang" role="alert">
+    <span class="l"><iconify-icon icon="tabler:lock" style="font-size:20px"></iconify-icon><span>ยอดเงินไม่พอต่ออายุ — เหลือเวลา 23 วัน (ล็อกถาวรวันที่ 29 ม.ค. 2570)</span></span>
+    <button class="btn btn-primary"><iconify-icon icon="tabler:refresh"></iconify-icon>เปิดใช้งานอีกครั้ง</button>
+  </div>
+  <p class="note" style="margin:-8px 0 16px">ตัวอย่างนี้วางป้ายทั้งสองซ้อนกันเพื่อเทียบ — ของจริงขึ้นทีละแบบตามสถานะ</p>
+  <div class="grid">
+    <div class="card"><div class="card-h">แพ็กเกจปัจจุบัน</div><div class="card-b"><div class="skel"></div><div class="skel" style="width:60%"></div></div></div>
+    <div class="card"><div class="card-h">ธุรกิจของฉัน</div><div class="card-b"><div class="skel"></div><div class="skel" style="width:70%"></div></div></div>
+    <div class="card"><div class="card-h">กระเป๋าเงิน</div><div class="card-b"><div class="skel"></div><div class="skel" style="width:40%"></div></div></div>
+  </div>
+</template>
+
+<script>
+const sizes=[['f390','มือถือ 390'],['f834','แท็บเล็ต 834'],['f1440','เดสก์ท็อป 1440']];
+document.querySelectorAll('.frames').forEach(box=>{
+  const tpl=document.getElementById(box.dataset.tpl);
+  sizes.forEach(([cls,label])=>{
+    const col=document.createElement('div');col.className='fcol';
+    col.innerHTML=`<p class="flabel">${label}</p>`;
+    const fr=document.createElement('div');fr.className='frame '+cls;
+    if(box.dataset.tpl==='push'&&cls==='f1440'){fr.innerHTML='<div class="na">เดสก์ท็อปไม่มี push · ใช้กระดิ่ง (ข้อ 1)</div>'}
+    else{fr.appendChild(tpl.content.cloneNode(true))}
+    if(box.dataset.tpl==='push'&&cls!=='f390'){fr.querySelector('.lock')&&(fr.querySelector('.lock').style.maxWidth='420px',fr.querySelector('.lock').style.margin='0 auto')}
+    col.appendChild(fr);box.appendChild(col);
+  });
+});
+</script>
+</body>
+</html>
