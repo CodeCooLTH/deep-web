@@ -34,7 +34,7 @@ related: ["[[PRD]]", "[[BRD]]", "[[DATABASE]]", "../../scope/2026-12-04-00098-pe
 | `D3` | เหมือนบน | 1 < เหลือ ≤ 3 วัน | `nextRenewalAt` |
 | `D1` | เหมือนบน | 0 ≤ เหลือ ≤ 1 วัน | `nextRenewalAt` |
 | `EXPIRED` | `status=LOCKED_RENEWAL_FAILED` (ทุก source) | ร้านยังล็อกและยังไม่ถูกลบ | `nextRenewalAt` (ไม่เปลี่ยนระหว่างล็อก) |
-| `DELETE_D7` | ร้านธุรกิจที่ล็อกด้วยเหตุ grace-eligible (`RENEWAL_FAILED`/`OWNER_CANCELLED_PACKAGE`) ยังไม่ถูกลบ | วันลบ (`packageLockedAt` + 30 วัน) เหลือ 2..7 วัน | `packageLockedAt` |
+| `DELETE_D7` | ร้านธุรกิจที่ล็อกด้วยเหตุ grace-eligible (`RENEWAL_FAILED`/`OWNER_CANCELLED_PACKAGE`) ยังไม่ถูกลบ | วันลบจริง = รอบ cron 20:00Z แรกที่ ≥ `packageLockedAt` + 30 วัน (`deletionDate`) เหลือ 2..7 วัน | `packageLockedAt` |
 | `DELETE_D1` | เหมือนบน | วันลบเหลือ ≤ 1 วัน | `packageLockedAt` |
 
 - ใบ `APPLE_IAP` ไม่ได้ D7/D3/D1 — Apple ต่ออายุเอง เตือนเรื่องกระเป๋าจะผิดความจริง
@@ -67,7 +67,7 @@ related: ["[[PRD]]", "[[BRD]]", "[[DATABASE]]", "../../scope/2026-12-04-00098-pe
 
 - วันที่ผ่าน `formatDate` (`src/lib/format-date.ts`) เท่านั้น
 - push: `data = { type: "package-expiry", url: "/business" }`
-- `Notification`: `kind = "package_expiry"`, `refId = shopId`
+- `Notification`: `kind = "package_expiry"` (D7/D3/D1) หรือ `"package_expired"` (EXPIRED/DELETE_*) — แยก 2 kind เพื่อให้กระดิ่งเลือกสี warning/danger ได้โดยไม่ต้อง parse ข้อความ · `refId = shopId` · `shopId = ร้าน` (อยู่ในกระดิ่งฝั่งร้านเท่านั้น ไม่โผล่กระดิ่งผู้ซื้อ · คนที่ไม่ได้เป็นเจ้าของแล้วไม่เห็นแถวเดิม)
 
 ## 5. ส่งครั้งเดียว (BR-PSB-08)
 
@@ -87,7 +87,7 @@ related: ["[[PRD]]", "[[BRD]]", "[[DATABASE]]", "../../scope/2026-12-04-00098-pe
 
 ## 7. กระดิ่ง (`NotificationDropdownPeople.tsx`)
 
-- `kind = "package_expiry"` → icon `tabler-alert-triangle` สี `text-warning` · แตะแล้วไป `/business`
+- `package_expiry` → icon `tabler-alert-triangle` สี `text-warning` · `package_expired` → icon เดิมสี `text-danger` · body `line-clamp-2` เฉพาะ 2 kind นี้ · แตะแล้วไป `/business`
 - ข้อความคงชุดเดิมของ kind อื่น
 
 ## 8. ข้อมูล (สรุปจาก DATABASE.md)

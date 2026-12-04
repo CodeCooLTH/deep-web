@@ -29,6 +29,7 @@ import { getBalance } from '@/services/wallet.service'
 import {
   BUSINESS_PACKAGE_TIER_CONFIG,
   BUSINESS_PACKAGE_ADVANCE_WARNING_DAYS,
+  bkkCalendarDaysUntil,
   type BusinessPackageTier,
   type BusinessPackageStatusApp,
 } from '@/lib/business-package'
@@ -46,7 +47,6 @@ import { countUnackedAlerts, ownsAnyShop } from '@/services/line-report-access.s
 
 export const metadata: Metadata = { title: 'ธุรกิจ' }
 
-const DAY_MS = 24 * 60 * 60 * 1000
 
 export default async function BusinessPackagePage() {
   /**
@@ -143,7 +143,7 @@ export default async function BusinessPackagePage() {
   let advanceNextRenewalAt = ''
   let advanceShortfall = 0
   if (statusApp === 'ACTIVE' && subscription && currentQuotaConfig) {
-    const daysUntilRenewal = Math.ceil((subscription.nextRenewalAt.getTime() - Date.now()) / DAY_MS)
+    const daysUntilRenewal = bkkCalendarDaysUntil(subscription.nextRenewalAt)
     if (daysUntilRenewal <= BUSINESS_PACKAGE_ADVANCE_WARNING_DAYS && balance < currentQuotaConfig.priceBaht) {
       showAdvanceWarning = true
       advanceNextRenewalAt = formatDate(subscription.nextRenewalAt)

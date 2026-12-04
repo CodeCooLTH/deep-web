@@ -105,6 +105,7 @@ model User {
   bids                  Bid[]                  @relation("UserBids")
   watchList             WatchList[]            @relation("UserWatches")
   notifications         Notification[]         @relation("UserNotifications")
+  shopPackageReminders  ShopPackageReminder[]  @relation("UserShopPackageReminders") // 00098 A
   pushTokens            PushToken[]            @relation("UserPushTokens")
   shopNotificationPrefs ShopNotificationPref[] @relation("UserShopNotificationPrefs")
   bidReactions          BidReaction[]          @relation("UserBidReactions")
@@ -379,6 +380,7 @@ model Shop {
   badges               UserBadge[] // NEW (feature 00008 Phase 5, P5-2) — Business-scope badge (NULL shopId = personal/buyer badge เดิมยังอยู่ใน User relation)
   trustScoreHistory    TrustScoreHistory[] // NEW (feature 00008 Phase 5, P5-3) — Business-scope trust score history (NULL shopId = personal/user-level เดิมยังอยู่ใน User.trustScoreHistory)
   expenses             Expense[] // NEW (feature 00016) — ค่าใช้จ่ายดำเนินธุรกิจของร้านนี้
+  shopPackageReminders ShopPackageReminder[] // 00098 A
   notifications        Notification[]         @relation("ShopNotifications") // 00086 — แจ้งเตือนที่ผูกร้านนี้ (เช่น พนักงานบันทึกค่าใช้จ่าย)
   aiSetting            ShopAiSetting? // NEW (feature 00019) — ตั้งค่าผู้ช่วยร่างคำตอบ AI ของร้านนี้ (1:1)
   aiSuggestDailyUsages AiSuggestDailyUsage[] // NEW (feature 00019 ext 2026-07-29) — ตัวนับโควตาฟรี ai-suggest ต่อวัน (เฉพาะร้าน non-paid, ≤1 แถวต่อวัน)
@@ -1844,6 +1846,7 @@ model Notification {
   id        String   @id @default(uuid())
   userId    String
   // kind: "outbid" | "won" | "system" | "badge_earned" — ตรงกับ app type Notification.kind
+  //   "package_expiry" (D7/D3/D1) | "package_expired" (EXPIRED/DELETE_*) (00098 A · refId = shopId = ร้าน)
   //   ฝั่งร้าน (shopId ไม่ NULL): "staff_expense" (00086 P1) · "service_job_claimed" | "service_job_started" |
   //   "service_job_finished" | "service_job_closed" (00086 P3 · refId = Order.publicToken · แยก kind เพื่อ dedupe กับ activity)
   kind      String
@@ -1859,6 +1862,7 @@ model Notification {
 
   user User  @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
   shop Shop? @relation("ShopNotifications", fields: [shopId], references: [id], onDelete: Cascade)
+  shopPackageReminders ShopPackageReminder[] // 00098 A
 
   @@index([userId, createdAt])
   // หน้า /notifications ฝั่งร้าน: WHERE userId=? AND shopId=<ร้านที่ active> ORDER BY createdAt DESC
@@ -5845,4 +5849,28 @@ model SalesFollowSend {
   @@index([shopId, createdAt(sort: Desc), id(sort: Desc)])
   @@index([conversationId, createdAt])
   @@index([chatMessageId])
+}
+
+/// ShopPackageReminder — ledger "ส่งแล้ว" ของแจ้งเตือนแพ็กเกจ · 1 แถว = 1 คน 1 ร้าน 1 ชนิด 1 รอบ (00098 A · FR-008/BR-PSB-08)
+/// cycleEndsAt = BusinessPackageSubscription.nextRenewalAt (D7/D3/D1/EXPIRED) หรือ Shop.packageLockedAt (DELETE_*)
+/// ⚠️ CHECK ShopPackageReminder_kind_check เป็น SQL ใน migration (Prisma ไม่รู้จัก) — ห้าม db pull / migrate dev
+model ShopPackageReminder {
+  id     String @id @default(uuid())
+  shopId String
+  userId String
+  /// "D7" | "D3" | "D1" | "EXPIRED" | "DELETE_D7" | "DELETE_D1"
+  kind   String
+  cycleEndsAt DateTime
+  /// กระดิ่งสร้างใน tx เดียวกับแถวนี้
+  notificationId String?
+  /// push best-effort หลัง commit · เซ็ตเมื่อพยายามส่ง · ไม่ retry (at-most-once)
+  pushAttemptedAt DateTime?
+  createdAt DateTime @default(now())
+
+  shop         Shop          @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  user         User          @relation("UserShopPackageReminders", fields: [userId], references: [id], onDelete: Cascade)
+  notification Notification? @relation(fields: [notificationId], references: [id], onDelete: SetNull)
+
+  @@unique([shopId, userId, kind, cycleEndsAt])
+  @@index([cycleEndsAt])
 }
