@@ -15,7 +15,7 @@
  */
 import { useId, useState, type ReactNode } from 'react'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 /**
  * ไอคอนประจำแท็บ — user เคาะชุดนี้เอง 2026-07-26 (convention no-emoji-use-icons กำหนดว่า

@@ -21,7 +21,7 @@
 
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { formatDurationTH } from '@/lib/appointments'
 

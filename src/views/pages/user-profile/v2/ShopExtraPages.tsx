@@ -40,7 +40,7 @@ import IconButton from '@mui/material/IconButton'
 import Typography from '@mui/material/Typography'
 import Chip from '@mui/material/Chip'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import logoDeepMark from '@/assets/images/logo-deep-mark.png'
 

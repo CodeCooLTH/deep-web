@@ -1,11 +1,11 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
-/* 🛑 ต้องเป็น `{ Icon } from '@iconify/react'` ตัวเดียวกับที่หน้านี้ใช้ ไม่ใช่ wrapper
-   `@/components/wrappers/Icon` — wrapper เติม `tabler:` ให้ชื่อที่ไม่มี `:` อยู่แล้ว
+/* 🛑 ต้องเป็น `RawIcon` (กติกาเดียวกับ `{ Icon } from '@iconify/react'`) ไม่ใช่ default export ของ
+   `@/components/wrappers/Icon` — default เติม `tabler:` ให้ชื่อที่ไม่มี `:` อยู่แล้ว
    ⇒ `tabler-star` กลายเป็น `tabler:tabler-star` = ชื่อ invalid ได้กล่องเปล่า
    (เห็นบนจอจริง 2026-08-30: แผ่นม่วงขึ้นครบทุกใบแต่ไม่มีรูปข้างใน) */
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 /**
  * SectionTitle — หัวข้อของแต่ละบล็อกบนหน้าออเดอร์ `/o/[token]` **ใช้ร่วมทั้ง 2 จอ**

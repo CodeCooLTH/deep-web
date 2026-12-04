@@ -22,7 +22,7 @@ import { useState } from 'react'
 
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { formatDateTH } from '@/lib/format-date'
 import { SALES_CHANNEL_LOGO } from '@/lib/sales-channel-logo'

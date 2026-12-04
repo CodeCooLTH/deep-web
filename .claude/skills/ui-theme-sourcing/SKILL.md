@@ -47,8 +47,8 @@ Dropped: ...
 ด่านที่บังคับ: `theme-guard.sh` (block ตอนเขียน) + `src/lib/__tests__/buyer-card-radius.test.ts` (CI)
 รายละเอียดเต็ม: `DESIGN.md` §Shapes
 
-## Font: Anuphan เท่านั้น (Hard Rule 5)
-theme file ที่ copy มามักมี default font ของ theme เดิม (Vuexy=Public Sans, Paces=Poppins/Nunito) — เมื่อ adapt **ห้าม**ปล่อย/เพิ่ม `font-family`/`fontFamily` เป็นค่าอื่น. ใช้ `var(--font-anuphan)`/CSS variable ของ theme ที่ override เป็น Anuphan แล้วเท่านั้น. ยกเว้น: `monospace` ใน code block, icon font `@iconify`. รายละเอียด + จุด source-of-truth + known non-compliant: `docs/conventions/anuphan-font.md`. reviewer ต้อง grep `font-family|fontFamily` ในไฟล์ที่แตะ.
+## Font: Sarabun เท่านั้น (Hard Rule 5)
+theme file ที่ copy มามักมี default font ของ theme เดิม (Vuexy=Public Sans, Paces=Poppins/Nunito) — เมื่อ adapt **ห้าม**ปล่อย/เพิ่ม `font-family`/`fontFamily` เป็นค่าอื่น. ใช้ `var(--font-anuphan)`/CSS variable ของ theme ที่ override เป็น Sarabun แล้วเท่านั้น. ยกเว้น: `monospace` ใน code block, icon font `@iconify`. รายละเอียด + จุด source-of-truth + known non-compliant: `docs/conventions/sarabun-font.md`. reviewer ต้อง grep `font-family|fontFamily` ในไฟล์ที่แตะ.
 
 ## ไม่ applies
 backend (`src/app/api/**`,`src/services/**`,`src/lib/**`), trivial tsx utility (เช่น mui-link wrapper).

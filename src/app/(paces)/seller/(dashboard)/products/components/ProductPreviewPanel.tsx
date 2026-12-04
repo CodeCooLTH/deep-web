@@ -16,7 +16,7 @@
  *   ราคา text-2xl text-danger, empty states ใช้ text-default-300 italic
  *   billingMode-aware: แสดง "/เดือน" "/ปี" "/รอบ" ต่อท้ายราคา
  */
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { splitAttributeValues } from '@/lib/product-attributes'

@@ -16,7 +16,7 @@
  */
 import Box from '@mui/material/Box'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { VERIFY_BADGE_PALETTE, type VerifyBadgeTone } from '@/lib/verify-badge'
 

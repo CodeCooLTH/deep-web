@@ -9,7 +9,7 @@
  * ส่วนอื่นของ hero คง RSC (data fetch ที่ server)
  */
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { resolveBuyerBaseUrl } from '@/lib/buyer-url'
 import { pacesToast } from '@/lib/paces-toast'
 

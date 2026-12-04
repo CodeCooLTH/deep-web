@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Anuphan } from 'next/font/google'
+import { fontVariables } from '@/lib/fonts'
 
 import { META_DATA } from '@/config/constants'
 import { SITE_ICONS } from '@/lib/site-icons'
@@ -7,13 +7,6 @@ import { SITE_ICONS } from '@/lib/site-icons'
 import '@/assets/css/app.css'
 
 // root layout ของตัวเอง (ไม่ใช่ลูกของ (paces)) — หน้าสรุปสาธารณะต้องไม่มีสคริปต์วิเคราะห์ของ Vercel
-// (token อยู่ใน path · NFR-LNK-2) · ไม่มี provider ที่อ่าน session/cookies/locale · ไม่มี splash ของ seller
-const anuphan = Anuphan({
-  subsets: ['thai', 'latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
-  variable: '--font-anuphan',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: { default: 'สรุปรายละเอียด', template: `%s | ${META_DATA.name} ผู้ขาย` },
@@ -33,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function PublicReportLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th" data-layout="vertical" data-theme="light" data-skin="default" dir="ltr" className={anuphan.variable}>
+    <html lang="th" data-layout="vertical" data-theme="light" data-skin="default" dir="ltr" className={fontVariables}>
       <body className="antialiased">{children}</body>
     </html>
   )

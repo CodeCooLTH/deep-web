@@ -31,7 +31,7 @@ import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { toast } from 'react-toastify'
 
 import type { PublicAuctionDTO } from '@/services/auction.service'

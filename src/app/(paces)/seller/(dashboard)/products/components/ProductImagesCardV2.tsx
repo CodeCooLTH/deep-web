@@ -13,7 +13,7 @@
  *   + thumbnail strip แนวนอน + counter; ไม่ใช้ Paces FileUploader wrapper
  *   เพราะต้องการ control render ของ hero state กับ +tile state แยกกัน
  */
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDropzone, type FileRejection } from 'react-dropzone'

@@ -32,29 +32,36 @@ export const MENU_BADGE_LOCKED = 'ถูกล็อก'
 export const MENU_BADGE_CHOOSE_PLAN = 'เลือกแพ็กเกจ'
 
 /**
- * โครงกลุ่ม 5 กลุ่ม (user เคาะ 2026-08-04 — spec `docs/superpowers/specs/2026-08-04-seller-menu-ia-design.md`)
- *
- * เดิมมี 8 กลุ่มที่โตตามลำดับที่ feature ถูกสร้าง ไม่ใช่ตามวิธีที่ผู้ขายคิด — กลุ่ม STORE
- * กลายเป็นถังรวมของ 8 อย่างที่ไม่เกี่ยวกัน (ตั้งค่าร้าน + สต็อก + กระเป๋าเงิน + ค่าใช้จ่าย +
- * พนักงาน + แพ็กเกจ + การจัดส่ง + โปรไฟล์สาธารณะ) จัดใหม่เป็น:
- *   ANALYTICS = ดูตัวเลข · MANAGE = งานประจำวัน · CHAT = คุยกับลูกค้า
- *   SHOPS = ตัวตน/ความน่าเชื่อถือ/เงินของร้าน · SETTING = ตั้งค่า
+ * โครงกลุ่ม 8 กลุ่มแบบเมนู GoChat (user เคาะ 2026-12-04 — แทนโครง 5 กลุ่มของ 2026-08-04)
+ *   แชท · สถิติ · โฆษณา · การขาย · บอทอัตโนมัติ · ร้านค้า · การเชื่อมต่อ · ตั้งค่า
+ * AppMenu render แต่ละกลุ่มเป็นแถวไอคอน กดแล้วแผงรายการย่อยเด้งออกด้านขวา
+ * กลุ่มที่เหลือรายการเดียว (หลังกรองสิทธิ์) render เป็นลิงก์ตรงไปรายการนั้น
  *
  * IMPORTANT: slug ของ "รายการ" ห้ามเปลี่ยนเด็ดขาด — คอลัมน์ `SellerShortcutPreference.slugs`
  * เก็บ slug พวกนี้ไว้ในฐานข้อมูล
  * (feature 00027 เมนูลัดปักหมุด) ถ้าเปลี่ยนแล้วเมนูลัดที่ผู้ใช้ปักไว้จะหลุดเงียบ ๆ กลายเป็น
  * unavailable ทั้งหมด. slug ของ "กลุ่ม" เปลี่ยนได้ (grep แล้วไม่มีใครอ้างถึงนอกไฟล์นี้)
  *
- * NOTE: field `icon` ระดับกลุ่มไม่เคย render — AppMenu.tsx render กลุ่มเป็น
- * `<li className="menu-title"><span>{label}</span></li>` เท่านั้น เก็บไว้เพื่อความหมายในโค้ด
+ * ชื่อกลุ่มแปลผ่าน `applyMenuLocale` (คีย์ `dict.menu.groups`)
  */
 export const sellerMenuItems: MenuItemType[] = [
   {
-    icon: 'chart-bar',
-    slug: 'seller-analytics',
-    label: 'ANALYTICS',
+    icon: 'message-circle',
+    slug: 'seller-chat',
+    label: 'แชท',
     isTitle: true,
     children: [
+      { url: '/inbox', slug: 'seller:inbox', label: 'ข้อความ', icon: 'message-circle' },
+    ],
+  },
+  {
+    icon: 'chart-bar',
+    slug: 'seller-analytics',
+    label: 'สถิติ',
+    isTitle: true,
+    children: [
+      // 00077 โต๊ะแชท — เห็นเฉพาะ OWNER ผ่านทะเบียน route (X7) ใน canSeePage · ห้ามใส่ slug นี้ใน *_ONLY_SLUGS (ต้องเห็นทุก vertical เหมือน seller:inbox)
+      { url: '/chat-desk', slug: 'seller:chat-desk', label: 'โต๊ะแชท', icon: 'armchair-2' },
       { url: '/dashboard', slug: 'seller:dashboard', label: 'ภาพรวมร้านค้า', icon: 'dashboard' },
       // ป้ายเดิม "ภาพรวมยอดขาย" บอกไม่ครบ — หน้านี้คำนวณกำไรจากการขาย
       // 🛑 แก้คอมเมนต์ 2026-09-30: ที่เคยเขียนว่า `revenue − COGS − expense` **ผิด**
@@ -80,6 +87,14 @@ export const sellerMenuItems: MenuItemType[] = [
       // icon 'package' ใช้อยู่แล้วทั่วโปรเจกต์สำหรับ "สินค้า" — ผู้ใช้จำสัญลักษณ์นี้ได้แล้ว
       // เห็นเฉพาะร้าน ONLINE_SALES (กรองด้วย applyVerticalMenu ด้านล่าง)
       { url: '/reports/products', slug: 'seller:reports-products', label: 'ยอดขายรายสินค้า', icon: 'package' },
+    ],
+  },
+  {
+    icon: 'speakerphone',
+    slug: 'seller-ads',
+    label: 'โฆษณา',
+    isTitle: true,
+    children: [
       // feature 00094 — สรุปโฆษณา: หน้ารวมคำตอบ "โฆษณาคุ้มไหม" · เห็นทุก vertical · เจ้าของเท่านั้น (F1 ผ่านทะเบียน route-capabilities)
       { url: '/reports/ads-summary', slug: 'seller:reports-ads-summary', label: 'สรุปโฆษณา', icon: 'presentation-analytics' },
       // feature 00091 — ยอดขายตามโฆษณา: เห็นทุก vertical (ร้านบริการก็ยิงแอด Messenger) · เจ้าของเท่านั้น (F1 ผ่านทะเบียน route-capabilities)
@@ -89,18 +104,21 @@ export const sellerMenuItems: MenuItemType[] = [
       // feature 00091 เฟส 3 — วิเคราะห์ยอดขายจากโฆษณา (รับเงินจริง · แคมเปญ · สินค้า · ลูกค้า · กำไร) · เจ้าของเท่านั้น (F1)
       { url: '/reports/ad-revenue', slug: 'seller:reports-ad-revenue', label: 'วิเคราะห์ยอดขายจากโฆษณา', icon: 'report-analytics' },
       { url: '/reports/ads-profit', slug: 'seller:reports-ads-profit', label: 'กำไรโฆษณารายวัน', icon: 'report-money' },
+      // feature 00089 — ส่งยอดขายกลับให้ Meta (เจ้าของเท่านั้น X9 ผ่านทะเบียน route) · ซ่อนเมื่อฟีเจอร์ปิดด้วย applyMetaCapiMenu
+      // ห้ามใส่ slug นี้ใน *_ONLY_SLUGS: เห็นทุก vertical ที่มีเพจ Messenger · ป้าย "Conversions API" ตามมติ user 2026-11-11 (U1)
+      { url: '/settings/capis', slug: 'seller:settings-conversions-api', label: 'Conversions API', icon: 'ad-2' },
     ],
   },
   /**
-   * MANAGE — ของที่ผู้ขายแตะทุกวัน รวมงานที่เคยกระจายอยู่ 4 กลุ่ม (ORDERS/PRODUCTS/CUSTOMERS/STORE)
+   * การขาย — ของที่ผู้ขายแตะทุกวัน (ออเดอร์/สินค้า/ลูกค้า/งานบริการ)
    *
-   * "ลูกค้า" อยู่ที่นี่ไม่ใช่ CHAT โดยตั้งใจ — เป็นทะเบียนลูกค้าที่ใช้ตอนเปิดบิล (POS /orders/new
+   * "ลูกค้า" อยู่ที่นี่ไม่ใช่ แชท โดยตั้งใจ — เป็นทะเบียนลูกค้าที่ใช้ตอนเปิดบิล (POS /orders/new
    * ดึงจากที่นี่) ไม่ใช่กล่องสนทนา
    */
   {
-    icon: 'receipt-2',
+    icon: 'shopping-cart',
     slug: 'seller-manage',
-    label: 'MANAGE',
+    label: 'การขาย',
     isTitle: true,
     children: [
       // ป้ายผันตามประเภทกิจการด้วย applyOrderLabel ด้านล่าง — ค่าในอาเรย์นี้คือของ ONLINE_SALES
@@ -154,29 +172,19 @@ export const sellerMenuItems: MenuItemType[] = [
     ],
   },
   /**
-   * CHAT — ทุกอย่างที่เกี่ยวกับการคุยกับลูกค้า ทั้งที่คนตอบเองและที่ระบบตอบแทน
+   * บอทอัตโนมัติ — สิ่งที่ระบบตอบ/ส่งแทนร้าน (แยกจากกลุ่ม แชท ตามเมนู GoChat — user เคาะ 2026-12-04)
    *
-   * เดิมแยกเป็น CUSTOMERS (ข้อความ) กับ "ผู้ช่วยอัตโนมัติ" (Auto Reply/ChatBot) ซึ่งบังคับให้
-   * ผู้ใช้กระโดดข้ามกลุ่มไปมาระหว่างตั้งค่าบอทกับอ่านผลที่บอทตอบไป
-   *
-   * ป้าย "Auto Reply"/"ChatBot" เปลี่ยนเป็นไทยตาม PRODUCT.md "ภาษาไทยเรียบง่าย ลด jargon"
-   * (user เคาะ 2026-08-04) — ของสองอันนี้ยังเป็นคนละความคิดกัน ไม่ใช่ระดับความสามารถของของเดียวกัน:
-   *   ตอบกลับอัตโนมัติ — ตอบเป๊ะตามเงื่อนไขที่ร้านตั้ง ไม่มีค่าใช้จ่าย ไม่ตรงก็เงียบ
-   *   ผู้ช่วยอัตโนมัติ  — ส่วนเสริม AI ที่ครอบทุกข้อความ มีค่าใช้จ่ายต่อครั้ง
-   * เรียงของฟรีก่อนโดยเจตนา — ทุกร้านควรตั้งให้ครบก่อนพิจารณาเปิดของที่มีค่าใช้จ่าย
+   * เรียงของฟรีก่อนโดยเจตนา: ตอบกลับอัตโนมัติ (ตอบเป๊ะตามเงื่อนไข ไม่มีค่าใช้จ่าย) มาก่อน
+   * ผู้ช่วยอัตโนมัติ (ส่วนเสริม AI มีค่าใช้จ่ายต่อครั้ง)
    *
    * NOTE: "บุคลิก AI" (/settings/ai) เป็นแท็บในหน้าผู้ช่วยอัตโนมัติ ห้ามเพิ่มกลับเป็นเมนูแยก
-   * จะกลายเป็นสองทางเข้าไปที่เดียวกัน
    */
   {
-    icon: 'message-circle',
-    slug: 'seller-chat',
-    label: 'CHAT',
+    icon: 'robot',
+    slug: 'seller-bots',
+    label: 'บอทอัตโนมัติ',
     isTitle: true,
     children: [
-      { url: '/inbox', slug: 'seller:inbox', label: 'ข้อความ', icon: 'message-circle' },
-      // 00077 โต๊ะแชท — เห็นเฉพาะ OWNER ผ่านทะเบียน route (X7) ใน canSeePage · ห้ามใส่ slug นี้ใน *_ONLY_SLUGS (ต้องเห็นทุก vertical เหมือน seller:inbox)
-      { url: '/chat-desk', slug: 'seller:chat-desk', label: 'โต๊ะแชท', icon: 'armchair-2' },
       { url: '/settings/auto-reply', slug: 'seller:settings-auto-reply', label: 'ตอบกลับอัตโนมัติ', icon: 'message-bolt' },
       // feature 00038 (Task 10) — เมนูต้องเห็นได้ทุก vertical: ห้ามใส่ slug นี้เข้า *_ONLY_SLUGS/
       // SHARED_PRODUCT_SLUGS ใด ๆ ทั้งสิ้น (ไม่อยู่ใน array ใด = ไม่ถูกซ่อนโดย applyVerticalMenu —
@@ -198,17 +206,15 @@ export const sellerMenuItems: MenuItemType[] = [
        * การซ่อนเมนูทำหน้าที่แค่ "ไม่รกตา" เท่านั้น
        */
       { url: '/settings/auto-reply/order-agent', slug: 'seller:settings-order-agent', label: 'สร้างออเดอร์จากแชท', icon: 'file-invoice' },
-      // feature 00083 — จัดการแท็ก · เห็นทุก vertical (ห้ามใส่ใน *_ONLY_SLUGS) · ด่านจริง = H3 ที่ route-capabilities · icon 'tags' ไม่ชนกับรายการอื่นในกลุ่ม
-      { url: '/settings/tags', slug: 'seller:settings-tags', label: 'จัดการแท็ก', icon: 'tags' },
     ],
   },
   /**
-   * SHOPS — ตัวตน ความน่าเชื่อถือ และเงินของร้าน (ของที่เข้าไปนาน ๆ ครั้ง ไม่ใช่งานประจำวัน)
+   * ร้านค้า — ตัวตน ความน่าเชื่อถือ และเงินของร้าน (ของที่เข้าไปนาน ๆ ครั้ง ไม่ใช่งานประจำวัน)
    */
   {
     icon: 'building-store',
     slug: 'seller-shops',
-    label: 'SHOPS',
+    label: 'ร้านค้า',
     isTitle: true,
     children: [
       { url: '/reviews', slug: 'seller:reviews', label: 'รีวิว', icon: 'star' },
@@ -232,9 +238,21 @@ export const sellerMenuItems: MenuItemType[] = [
     ],
   },
   {
+    icon: 'plug-connected',
+    slug: 'seller-connect',
+    label: 'การเชื่อมต่อ',
+    isTitle: true,
+    children: [
+      // หน้านี้มีมาตั้งแต่ feature 00018 แต่ไม่เคยมีลิงก์ใน sidebar เลย — เข้าได้จากหน้าแชท
+      // และจาก callback ของ Facebook เท่านั้น. icon 'plug-connected' ใช้อยู่แล้วในโปรเจกต์
+      // สำหรับความหมายเดียวกัน (เชื่อมเพจ FB / เชื่อมขนส่ง iShip) ผู้ใช้จำสัญลักษณ์นี้ได้แล้ว
+      { url: '/settings/channels', slug: 'seller:settings-channels', label: 'ช่องทางการขาย', icon: 'plug-connected' },
+    ],
+  },
+  {
     icon: 'settings',
     slug: 'seller-setting',
-    label: 'SETTING',
+    label: 'ตั้งค่า',
     isTitle: true,
     children: [
       { url: '/shop', slug: 'seller:shop', label: 'ร้านค้า', icon: 'building-store' },
@@ -245,13 +263,6 @@ export const sellerMenuItems: MenuItemType[] = [
       // ของ user) ทำให้ผู้ใช้หาการตั้งค่าของตัวเองไม่เจอ — วิธี login ย้ายไป /account แล้ว
       // (feature 00026, user เคาะ 2026-08-02) เหลือเฉพาะการจัดส่ง จึงเปลี่ยนชื่อให้ตรงเนื้อใน
       { url: '/settings', slug: 'seller:settings', label: 'การจัดส่ง', icon: 'truck-delivery' },
-      // หน้านี้มีมาตั้งแต่ feature 00018 แต่ไม่เคยมีลิงก์ใน sidebar เลย — เข้าได้จากหน้าแชท
-      // และจาก callback ของ Facebook เท่านั้น. icon 'plug-connected' ใช้อยู่แล้วในโปรเจกต์
-      // สำหรับความหมายเดียวกัน (เชื่อมเพจ FB / เชื่อมขนส่ง iShip) ผู้ใช้จำสัญลักษณ์นี้ได้แล้ว
-      { url: '/settings/channels', slug: 'seller:settings-channels', label: 'ช่องทางการขาย', icon: 'plug-connected' },
-      // feature 00089 — ส่งยอดขายกลับให้ Meta (เจ้าของเท่านั้น X9 ผ่านทะเบียน route) · ซ่อนเมื่อฟีเจอร์ปิดด้วย applyMetaCapiMenu
-      // ห้ามใส่ slug นี้ใน *_ONLY_SLUGS: เห็นทุก vertical ที่มีเพจ Messenger · ป้าย "Conversions API" ตามมติ user 2026-11-11 (U1)
-      { url: '/settings/capis', slug: 'seller:settings-conversions-api', label: 'Conversions API', icon: 'ad-2' },
       // ประเภทงาน (feature 00024, ย้ายออกจาก /queues เมื่อ 2026-08-12) — เห็นเฉพาะร้าน
       // vertical=SERVICE_QUEUE (กรองด้วย applyVerticalMenu ด้านล่าง เหมือน seller:queues)
       // อยู่กลุ่มตั้งค่าร้านไม่ใช่กลุ่มงานประจำวัน เพราะร้านตั้งครั้งเดียวจบ (user ยืนยัน 2026-08-12)
@@ -267,11 +278,10 @@ export const sellerMenuItems: MenuItemType[] = [
       // 2026-08-04 ทางเข้าหน้าร้านจริงเหลือที่ dropdown มุมขวาบน (desktop) กับแผงบัญชีในหน้าแรก
       // (มือถือ) ซึ่งเป็นที่ของ "ตัวคน" อยู่แล้ว ไม่ใช่เมนูตั้งค่าร้าน
       // ห้ามใส่กลับโดยไม่ถาม — ตอนถอดออกได้ลบ route /go/profile ทิ้งไปด้วย
+      // feature 00083 — จัดการแท็ก · เห็นทุก vertical (ห้ามใส่ใน *_ONLY_SLUGS) · ด่านจริง = H3 ที่ route-capabilities · icon 'tags' ไม่ชนกับรายการอื่นในกลุ่ม
+      { url: '/settings/tags', slug: 'seller:settings-tags', label: 'จัดการแท็ก', icon: 'tags' },
     ],
   },
-  // กลุ่ม "บัญชีของฉัน" (/account) ถูกยุบ 2026-08-04 — ย้ายไปอยู่ใน dropdown มุมขวาบน
-  // (desktop) และ AccountSwitcherSheet (มือถือ) ที่เดียว เพราะเป็นของ "ตัวคน" ไม่ใช่ของร้าน
-  // route /account ยังอยู่ครบ ไม่ได้ถูกลบ
 ]
 
 /**
@@ -1201,7 +1211,7 @@ export function applyMenuLocale(items: MenuItemType[], dict: Dictionary, vertica
   }
 
   const translate = (item: MenuItemType): MenuItemType => {
-    const label = item.slug ? BY_SLUG[item.slug] : undefined
+    const label = item.slug ? (BY_SLUG[item.slug] ?? (m.groups as Record<string, string>)[item.slug]) : undefined
     let next = label ? { ...item, label } : item
 
     // เช็ค badge ทั้งก้อนก่อน ไม่ใช่แค่ .text — TypeScript ต้องรู้ว่า className มีจริง

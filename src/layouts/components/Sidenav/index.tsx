@@ -24,10 +24,13 @@ const Sidenav = ({
   items,
   footerSlot,
   headerSlot,
+  groupedMenu,
 }: {
   items?: MenuItemType[]
   footerSlot?: ReactNode
   headerSlot?: ReactNode
+  /** เมนูแบบกลุ่ม + แผงเด้งขวา + ช่องค้นหา (seller) — admin ไม่ส่ง → เมนูเดิม */
+  groupedMenu?: boolean
 }) => {
   return (
     <aside id="app-menu" className="app-menu">
@@ -44,7 +47,7 @@ const Sidenav = ({
           {headerSlot && <div className="px-2.5 pt-2">{headerSlot}</div>}
 
           <div>
-            <AppMenu items={items} />
+            <AppMenu items={items} grouped={groupedMenu} />
           </div>
 
           {footerSlot && <div className="px-4 pb-6 pt-2">{footerSlot}</div>}

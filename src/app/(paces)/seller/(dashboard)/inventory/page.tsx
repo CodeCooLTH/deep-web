@@ -24,7 +24,7 @@
 import { getServerSession } from 'next-auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import type { Metadata } from 'next'
 import { authOptions } from '@/lib/auth'
 import { shouldHidePaidFeatures, shouldHidePayments } from '@/lib/app-shell-server'

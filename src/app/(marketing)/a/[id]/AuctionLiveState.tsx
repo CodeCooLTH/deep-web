@@ -17,7 +17,7 @@ import { useRouter } from 'next/navigation'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { formatDateTime } from '@/lib/format-date'
 import type { PublicAuctionDTO } from '@/services/auction.service'

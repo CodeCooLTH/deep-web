@@ -46,7 +46,7 @@ import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 
 import Box from '@mui/material/Box'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 

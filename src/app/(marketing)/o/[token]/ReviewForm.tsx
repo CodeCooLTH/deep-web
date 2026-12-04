@@ -28,7 +28,7 @@ import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import Rating from '@mui/material/Rating'
 import Typography from '@mui/material/Typography'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { toast } from 'react-toastify'
 

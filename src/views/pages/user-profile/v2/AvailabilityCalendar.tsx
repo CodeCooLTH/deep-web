@@ -21,7 +21,7 @@ import { useState } from 'react'
 import Typography from '@mui/material/Typography'
 import IconButton from '@mui/material/IconButton'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { THAI_MONTHS_FULL, thaiDayKey, toBuddhistYear, WEEKDAY_SHORT_TH as WEEKDAYS } from '@/lib/format-date'
 

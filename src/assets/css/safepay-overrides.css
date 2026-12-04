@@ -11,8 +11,8 @@
 }
 
 html {
-    --font-body: "Anuphan", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-secondary: "Anuphan", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: var(--font-latin), var(--font-thai), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-secondary: var(--font-latin), var(--font-thai), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html[data-skin="default"],
@@ -38,8 +38,8 @@ html[data-skin="aurora"],
 html[data-skin="xenon"],
 html[data-skin="matrix"],
 html[data-skin="orbit"] {
-    --font-body: "Anuphan", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-secondary: "Anuphan", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: var(--font-latin), var(--font-thai), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-secondary: var(--font-latin), var(--font-thai), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* ─── rem base = 16px ─────────────────────────────────────────────────────── */
@@ -764,4 +764,105 @@ html[data-theme='dark'] .chat-nav-rail {
         display: flex !important;
         align-items: center;
     }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   เมนู seller แบบกลุ่ม + แผงเด้งขวา (user 2026-12-04 "ปรับ left-menu ให้เป็น group คล้าย ๆ gochat-v3"
+   + "ปรับ font ตาม gochat") — AppMenu `grouped`
+   Base: gochat-v3 globals.css `.gc-nav-rail.gc-nav-v3 .gc-nav-item` + `.gc-fly` (ค่าตัวเลขยกมาตรง ๆ)
+   ฟอนต์ = Sarabun ทั้งระบบ (src/lib/fonts.ts — ตาม GoChat 19 พ.ย. 2569) ที่นี่ยกเฉพาะขนาด/น้ำหนัก:
+   ป้าย 14px น้ำหนัก 500 · ที่เลือกอยู่ 600 · ไอคอน 20px · แผงกว้าง 280px ไอคอนในกล่อง 32px
+   ══════════════════════════════════════════════════════════════════════════════ */
+.side-nav-grouped .menu-item > .menu-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.75;
+}
+.side-nav-grouped .menu-item > .menu-link.active {
+  font-weight: 600;
+}
+.side-nav-grouped .menu-item > .menu-link > .menu-icon {
+  font-size: 1.25rem;
+  line-height: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+/* แผงของกลุ่มนี้เปิดอยู่ — แถวต้องดูถูกกดค้าง (GoChat: aria-expanded → พื้นอ่อน) */
+.side-nav-grouped .menu-group-toggle.is-open:not(.active) {
+  background: var(--sidenav-item-hover-bg);
+  color: var(--sidenav-item-hover-color);
+}
+.side-nav-grouped .menu-group-chev {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  transition: translate 0.18s ease-out;
+}
+.side-nav-grouped .menu-group-toggle.is-open .menu-group-chev {
+  translate: 2px 0;
+}
+
+/* ช่องค้นหาเมนู — ห่อด้วย input-icon-group ของธีม (แพตเทิร์นเดียวกับ SearchBoxRounded ของ topbar) */
+.menu-search .form-input {
+  background: transparent;
+  border-color: var(--sidenav-border-color, var(--color-default-300));
+  color: inherit;
+}
+
+.menu-flyout {
+  @apply bg-card border-default-300 rounded-lg border shadow-lg;
+  position: fixed;
+  z-index: 60;
+  width: 280px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: menu-flyout-in 0.12s ease-out;
+}
+@keyframes menu-flyout-in {
+  from {
+    opacity: 0;
+    translate: -4px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-flyout {
+    animation: none;
+  }
+}
+.menu-flyout .dropdown-item {
+  min-height: 44px;
+  padding: 6px 10px;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.menu-flyout .dropdown-item.active {
+  @apply bg-primary/10 text-primary;
+  font-weight: 600;
+}
+.menu-flyout .dropdown-item.disabled {
+  opacity: 0.6;
+}
+.menu-flyout-icon {
+  @apply bg-primary/10 text-primary rounded-lg;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.125rem;
+}
+
+/* rail หน้าแชทตอนหุบ (75px): ช่องค้นหา + ลูกศรกลุ่มไม่มีที่ — ซ่อน (ชื่อกลุ่มถูกคลิปตามกฎ .menu-text เดิม) */
+.chat-nav-rail:not(:hover):not(:focus-within) {
+  .menu-search,
+  .menu-group-chev {
+    display: none;
+  }
 }

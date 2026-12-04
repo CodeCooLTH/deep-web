@@ -27,7 +27,7 @@ import { useRouter } from 'next/navigation'
 import { Controller, useForm } from 'react-hook-form'
 import { pacesToast } from '@/lib/paces-toast'
 import * as Yup from 'yup'
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import Icon from '@/components/wrappers/Icon'
 import { cn } from '@/utils/helpers'
 
@@ -315,7 +315,7 @@ const BadgeFormDialog = () => {
       tabIndex={-1}
       aria-labelledby="badgeFormDialogLabel"
     >
-      <div className="hs-overlay-animation-target hs-overlay-open:scale-100 hs-overlay-open:opacity-100 scale-95 opacity-0 ease-in-out transition-all duration-200 lg:max-w-3xl md:max-w-2xl md:w-full m-3 md:mx-auto min-h-[calc(100%-56px)] flex items-center">
+      <div /* HR7: ระยะขอบโมดัลยกจากธีม Paces (ui/modals) */ className="hs-overlay-animation-target hs-overlay-open:scale-100 hs-overlay-open:opacity-100 scale-95 opacity-0 ease-in-out transition-all duration-200 lg:max-w-3xl md:max-w-2xl md:w-full m-3 md:mx-auto min-h-[calc(100%-56px)] flex items-center">
         <div className="w-full flex flex-col card pointer-events-auto">
           <div className="card-header p-5">
             <h3 id="badgeFormDialogLabel" className="font-medium text-base">

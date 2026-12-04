@@ -27,6 +27,8 @@
 
 /* Vuexy tabler icons (generated from @iconify/json) */
 @import '../../assets/iconify-icons/generated-icons.css';
+/* ไอคอน Solar ทับคลาส tabler-* ที่มีคู่ (user 2026-12-04 · src/lib/icon-map.ts) — ต้องอยู่หลัง generated-icons.css */
+@import '../../assets/iconify-icons/solar-overrides.css';
 
 @theme {
   --radius-none: 0px;
@@ -85,7 +87,7 @@
   --z-header: var(--header-z-index);
   --z-footer: var(--footer-z-index);
 
-  --font-sans: var(--font-anuphan), 'Noto Sans Thai', 'Helvetica', 'Arial', sans-serif;
+  --font-sans: var(--font-latin), var(--font-thai), 'Helvetica', 'Arial', sans-serif;
 }
 
 :root {
@@ -140,7 +142,7 @@ ul:not([class]) {
 }
 
 .marketing-body {
-  font-family: var(--font-anuphan), 'Noto Sans Thai', 'Helvetica', 'Arial', sans-serif;
+  font-family: var(--font-latin), var(--font-thai), 'Helvetica', 'Arial', sans-serif;
 }
 
 /* mobile app-shell (/m): body เป็นขาวเฉพาะตอนอยู่ในแอปมือถือ (เพิ่ม/ถอด class ผ่าน MBodyBg)

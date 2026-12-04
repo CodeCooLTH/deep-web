@@ -21,7 +21,7 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { formatDateTimeTH } from '@/lib/format-date'
 import { computeAutoConfirmDeadline, PICKUP_CONTACT_COPY, PICKUP_NO_ADDRESS_COPY } from '@/lib/order-pickup'

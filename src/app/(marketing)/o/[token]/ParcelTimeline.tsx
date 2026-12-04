@@ -30,7 +30,7 @@ import { useState } from 'react'
 import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
 import Typography from '@mui/material/Typography'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { toast } from 'react-toastify'
 
 import { SHIPMENT_STAGES, describeProgress } from '@/lib/iship/status'

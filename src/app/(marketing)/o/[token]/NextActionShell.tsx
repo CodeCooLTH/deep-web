@@ -16,7 +16,7 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { VERIFY_BADGE_PALETTE } from '@/lib/verify-badge'
 import { formatDateTimeTH } from '@/lib/format-date'

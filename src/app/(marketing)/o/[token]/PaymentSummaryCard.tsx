@@ -35,7 +35,7 @@ import TrustPill, { VERIFIED_INK } from './TrustPill'
 import { ORDER_PAYMENT_KIND_LABEL, ORDER_PAYMENT_METHOD_LABEL } from '@/lib/order-payment'
 import { isCODPayment, paymentMethodDetail, paymentMethodLabel, PAYMENT_STATE_LABEL } from '@/lib/order-display'
 import { cardBodySx } from './card-padding'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import CustomAvatar from '@core/components/mui/Avatar'
 import type { OrderPaymentKind, OrderPaymentMethod } from '@/lib/order-payment'

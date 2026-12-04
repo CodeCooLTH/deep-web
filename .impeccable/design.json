@@ -479,7 +479,7 @@
       "refersTo": "button-primary",
       "description": "Action หลักฝั่ง buyer — ม่วงทึบ เงาม่วงจาง sentence case.",
       "html": "<button class=\"ds-btn-primary\">ยืนยันรับของ</button>",
-      "css": ".ds-btn-primary { background: #7367F0; color: #fff; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; padding: 8px 20px; border: none; border-radius: 6px; box-shadow: 0 2px 6px rgb(115 103 240 / 0.30); cursor: pointer; transition: background 150ms cubic-bezier(0.25,1,0.5,1), transform 150ms cubic-bezier(0.25,1,0.5,1); } .ds-btn-primary:hover { background: #675DD8; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #7367F0; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(0); }"
+      "css": ".ds-btn-primary { background: #7367F0; color: #fff; font-family: Sarabun, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; padding: 8px 20px; border: none; border-radius: 6px; box-shadow: 0 2px 6px rgb(115 103 240 / 0.30); cursor: pointer; transition: background 150ms cubic-bezier(0.25,1,0.5,1), transform 150ms cubic-bezier(0.25,1,0.5,1); } .ds-btn-primary:hover { background: #675DD8; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #7367F0; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(0); }"
     },
     {
       "name": "Tonal Button",
@@ -487,7 +487,7 @@
       "refersTo": "button-tonal",
       "description": "Action รองที่ยังคงเป็นม่วง — พื้นม่วงโปร่ง.",
       "html": "<button class=\"ds-btn-tonal\">ดูรายละเอียด</button>",
-      "css": ".ds-btn-tonal { background: rgb(115 103 240 / 0.16); color: #7367F0; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; transition: background 150ms cubic-bezier(0.25,1,0.5,1); } .ds-btn-tonal:hover { background: rgb(115 103 240 / 0.24); } .ds-btn-tonal:focus-visible { outline: 2px solid #7367F0; outline-offset: 2px; }"
+      "css": ".ds-btn-tonal { background: rgb(115 103 240 / 0.16); color: #7367F0; font-family: Sarabun, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; transition: background 150ms cubic-bezier(0.25,1,0.5,1); } .ds-btn-tonal:hover { background: rgb(115 103 240 / 0.24); } .ds-btn-tonal:focus-visible { outline: 2px solid #7367F0; outline-offset: 2px; }"
     },
     {
       "name": "Verified Chip",
@@ -495,7 +495,7 @@
       "refersTo": "chip-verified",
       "description": "Signature ของแพลตฟอร์ม — ยืนยันตัวตนแล้ว. เขียวโปร่ง + ไอคอน rosette.",
       "html": "<span class=\"ds-chip-verified\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.5 1.8 3-.3 1 2.9 2.5 1.7-1 2.9 1 2.9-2.5 1.7-1 2.9-3-.3L12 21l-2.5-1.8-3 .3-1-2.9L3 14.1l1-2.9-1-2.9 2.5-1.7 1-2.9 3 .3z\"/><path d=\"M9 12l2 2 4-4\"/></svg>ยืนยันตัวตนแล้ว</span>",
-      "css": ".ds-chip-verified { display: inline-flex; align-items: center; gap: 4px; background: rgb(40 199 111 / 0.16); color: #28C76F; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; padding: 3px 10px; border-radius: 9999px; }"
+      "css": ".ds-chip-verified { display: inline-flex; align-items: center; gap: 4px; background: rgb(40 199 111 / 0.16); color: #28C76F; font-family: Sarabun, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; padding: 3px 10px; border-radius: 9999px; }"
     },
     {
       "name": "Verified Metric",
@@ -503,7 +503,7 @@
       "refersTo": "metric",
       "description": "ตัวเลขความเชื่อใจที่ทำหน้าที่เป็นภาพ — ใช้ Verified Ink #18804A ไม่ใช่ #28C76F เพราะเป็นตัวหนังสือบนพื้นขาว.",
       "html": "<div class=\"ds-metric\"><div class=\"ds-metric-value\">98%</div><div class=\"ds-metric-label\">อัตราความสำเร็จ</div></div>",
-      "css": ".ds-metric { font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; } .ds-metric-value { font-size: 32px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #18804A; } .ds-metric-label { font-size: 0.8125rem; font-weight: 400; color: rgb(47 43 61 / 0.7); margin-top: 2px; }"
+      "css": ".ds-metric { font-family: Sarabun, system-ui, sans-serif; } .ds-metric-value { font-size: 32px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #18804A; } .ds-metric-label { font-size: 0.8125rem; font-weight: 400; color: rgb(47 43 61 / 0.7); margin-top: 2px; }"
     },
     {
       "name": "Text Input",
@@ -511,7 +511,7 @@
       "refersTo": "input",
       "description": "ฟิลด์มาตรฐาน — โฟกัสม่วง placeholder ผ่าน contrast.",
       "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"ชื่อร้านหรือเบอร์โทร\" />",
-      "css": ".ds-input { width: 100%; background: #fff; color: #2F2B3D; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.9375rem; padding: 10px 14px; border: 1px solid rgb(47 43 61 / 0.22); border-radius: 6px; transition: border-color 150ms cubic-bezier(0.25,1,0.5,1), box-shadow 150ms cubic-bezier(0.25,1,0.5,1); } .ds-input::placeholder { color: rgb(47 43 61 / 0.55); } .ds-input:focus { outline: none; border-color: #7367F0; box-shadow: 0 0 0 3px rgb(115 103 240 / 0.16); }"
+      "css": ".ds-input { width: 100%; background: #fff; color: #2F2B3D; font-family: Sarabun, system-ui, sans-serif; font-size: 0.9375rem; padding: 10px 14px; border: 1px solid rgb(47 43 61 / 0.22); border-radius: 6px; transition: border-color 150ms cubic-bezier(0.25,1,0.5,1), box-shadow 150ms cubic-bezier(0.25,1,0.5,1); } .ds-input::placeholder { color: rgb(47 43 61 / 0.55); } .ds-input:focus { outline: none; border-color: #7367F0; box-shadow: 0 0 0 3px rgb(115 103 240 / 0.16); }"
     },
     {
       "name": "Trust Card",
@@ -519,7 +519,7 @@
       "refersTo": "card",
       "description": "การ์ด Paper บนพื้น Cool Mist — เงาฟุ้งผสมหมึก ไม่มีขอบหนัก.",
       "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">ร้านน่าเชื่อถือ</div><div class=\"ds-card-body\">ยืนยันตัวตน L2 · 142 ออเดอร์สำเร็จ · ตรงเวลา 98%</div></div>",
-      "css": ".ds-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgb(47 43 61 / 0.12); transition: box-shadow 200ms cubic-bezier(0.25,1,0.5,1); } .ds-card:hover { box-shadow: 0 3px 12px rgb(47 43 61 / 0.14); } .ds-card-title { font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 1.125rem; font-weight: 500; color: #2F2B3D; margin-bottom: 6px; } .ds-card-body { font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.8125rem; color: rgb(47 43 61 / 0.7); line-height: 1.54; }"
+      "css": ".ds-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgb(47 43 61 / 0.12); transition: box-shadow 200ms cubic-bezier(0.25,1,0.5,1); } .ds-card:hover { box-shadow: 0 3px 12px rgb(47 43 61 / 0.14); } .ds-card-title { font-family: Sarabun, system-ui, sans-serif; font-size: 1.125rem; font-weight: 500; color: #2F2B3D; margin-bottom: 6px; } .ds-card-body { font-family: Sarabun, system-ui, sans-serif; font-size: 0.8125rem; color: rgb(47 43 61 / 0.7); line-height: 1.54; }"
     },
     {
       "name": "Paces Primary Button",
@@ -527,7 +527,7 @@
       "refersTo": "paces-button-primary",
       "description": "Action หลักฝั่ง seller/admin — น้ำเงิน Counter Blue radius 4px. โครงเดียวกับฝั่ง buyer คนละสกิน.",
       "html": "<button class=\"ds-paces-btn-primary\">บันทึกออเดอร์</button>",
-      "css": ".ds-paces-btn-primary { background: var(--color-primary, #236dc9); color: #fff; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.5; padding: 8px 16px; border: none; border-radius: 4px; box-shadow: 0 1px 2px rgba(76,76,92,0.15); cursor: pointer; transition: background 150ms cubic-bezier(0.25,1,0.5,1); } .ds-paces-btn-primary:hover { background: var(--color-primary-hover, #1e5dab); } .ds-paces-btn-primary:focus-visible { outline: 2px solid var(--color-primary, #236dc9); outline-offset: 2px; }"
+      "css": ".ds-paces-btn-primary { background: var(--color-primary, #236dc9); color: #fff; font-family: Sarabun, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.5; padding: 8px 16px; border: none; border-radius: 4px; box-shadow: 0 1px 2px rgba(76,76,92,0.15); cursor: pointer; transition: background 150ms cubic-bezier(0.25,1,0.5,1); } .ds-paces-btn-primary:hover { background: var(--color-primary-hover, #1e5dab); } .ds-paces-btn-primary:focus-visible { outline: 2px solid var(--color-primary, #236dc9); outline-offset: 2px; }"
     },
     {
       "name": "Paces Card",
@@ -535,7 +535,7 @@
       "refersTo": "paces-card",
       "description": "การ์ดหลังบ้าน — radius 4px, เงาบางกว่าฝั่ง buyer, และหัวการ์ดคั่นด้วย 'เส้นประ' ซึ่งเป็น signature ของ Paces (อย่าแก้เป็นเส้นทึบ).",
       "html": "<div class=\"ds-paces-card\"><div class=\"ds-paces-card-header\"><span class=\"ds-paces-card-title\">ออเดอร์วันนี้</span><span class=\"ds-paces-status ds-paces-status--warning\">รอจัดส่ง 3</span></div><div class=\"ds-paces-card-body\">ยอดขาย ฿12,480 · 18 รายการ</div></div>",
-      "css": ".ds-paces-card { background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(130,143,163,0.15); overflow: hidden; } .ds-paces-card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px; border-bottom: 1px dashed #e7e9eb; } .ds-paces-card-title { font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.5; color: #4c4c5c; } .ds-paces-card-body { padding: 20px; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.875rem; line-height: 1.5; color: #4c4c5c; }"
+      "css": ".ds-paces-card { background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(130,143,163,0.15); overflow: hidden; } .ds-paces-card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px; border-bottom: 1px dashed #e7e9eb; } .ds-paces-card-title { font-family: Sarabun, system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.5; color: #4c4c5c; } .ds-paces-card-body { padding: 20px; font-family: Sarabun, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.5; color: #4c4c5c; }"
     },
     {
       "name": "Paces Status Chip",
@@ -543,18 +543,18 @@
       "refersTo": "paces-warning-ink",
       "description": "สถานะฝั่งหลังบ้าน — พื้น bg-{semantic}/15 + ตัวหนังสือ text-{semantic}-ink. คู่หมึกคือสิ่งที่ทำให้ผ่าน AA บนพื้นจาง.",
       "html": "<span class=\"ds-paces-status ds-paces-status--warning\">รอชำระ</span><span class=\"ds-paces-status ds-paces-status--success\">สำเร็จ</span><span class=\"ds-paces-status ds-paces-status--danger\">ยกเลิก</span>",
-      "css": ".ds-paces-status { display: inline-flex; align-items: center; font-family: Anuphan, 'Noto Sans Thai', system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; padding: 2px 10px; border-radius: 9999px; margin-right: 6px; } .ds-paces-status--warning { background: rgb(249 191 89 / 0.15); color: #92400e; } .ds-paces-status--success { background: rgb(2 188 156 / 0.15); color: #065f46; } .ds-paces-status--danger { background: rgb(247 87 126 / 0.15); color: #7f1d1d; }"
+      "css": ".ds-paces-status { display: inline-flex; align-items: center; font-family: Sarabun, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; padding: 2px 10px; border-radius: 9999px; margin-right: 6px; } .ds-paces-status--warning { background: rgb(249 191 89 / 0.15); color: #92400e; } .ds-paces-status--success { background: rgb(2 188 156 / 0.15); color: #065f46; } .ds-paces-status--danger { background: rgb(247 87 126 / 0.15); color: #7f1d1d; }"
     }
   ],
   "narrative": {
     "northStar": "The Trusted Counter",
-    "overview": "Deep รู้สึกเหมือนเคาน์เตอร์ร้านที่ไฟสว่าง สะอาด และเป็นมิตร ที่ทุกอย่างถูกตรวจสอบกันอย่างเปิดเผยตรงหน้า ก่อนเงินจะเปลี่ยนมือ. ความน่าเชื่อถือไม่ได้มาจากการป่าวประกาศ แต่มาจากสัญญาณจริงที่ยืนยันได้ — verified chip, ประวัติออเดอร์, completion rate, รีวิวจริง. โทนคือ fintech ที่เข้าถึงง่าย: มั่นใจแต่ไม่ข่มขู่, โมเดิร์นแต่ไม่เย็นชา.\n\nระบบวางอยู่บนพื้นเย็นนวล (Cool Mist #F8F7FA) กับการ์ดสีขาว ขอบโค้งนุ่ม (6–8px) และเงาฟุ้งบางๆ ที่ผสมหมึกสีพลัม. ม่วงมั่นใจ (#7367F0) เป็นเสียงหลักของปุ่ม/ลิงก์/โฟกัส ส่วนเขียว Verified (#28C76F) เป็นสีที่มีความหมายเชิงแบรนด์มากที่สุด — มันคือสีของ 'เชื่อได้'. ตัวอักษร Anuphan ตัวเดียวแบกทุกบทบาทตั้งแต่ heading ถึง label โดยเล่นน้ำหนัก 400/500 เป็นหลัก.\n\nระบบนี้ปฏิเสธ: ความแข็งทื่อแบบฟอร์มธนาคาร, เทมเพลต AI-SaaS โหลๆ (ไล่สีม่วง, การ์ดตัวเลขใหญ่, กริดไอคอนเหมือนกันเป๊ะ, eyebrow ตัวพิมพ์ใหญ่จิ๋ว, gradient text), และความจัดจ้านแบบ crypto/web3 (นีออนบนดำ, อนิเมชั่นเร่งเร้า). ม่วงคือ 'accent ทึบ' ไม่ใช่ 'gradient ตกแต่ง'.\n\nDual-skin reality: buyer/landing/public ((marketing)/**, Vuexy) primary = ม่วง #7367F0; seller/admin ((paces)/**, Preline, data-skin=\"default\") primary = น้ำเงิน #236dc9. ทั้งสองใช้ Anuphan เหมือนกัน แต่คนละ palette คนละ breakpoint คนละ radius — และนั่นคือแหล่งบั๊กที่พบบ่อยที่สุดของโปรเจกต์นี้.",
+    "overview": "Deep รู้สึกเหมือนเคาน์เตอร์ร้านที่ไฟสว่าง สะอาด และเป็นมิตร ที่ทุกอย่างถูกตรวจสอบกันอย่างเปิดเผยตรงหน้า ก่อนเงินจะเปลี่ยนมือ. ความน่าเชื่อถือไม่ได้มาจากการป่าวประกาศ แต่มาจากสัญญาณจริงที่ยืนยันได้ — verified chip, ประวัติออเดอร์, completion rate, รีวิวจริง. โทนคือ fintech ที่เข้าถึงง่าย: มั่นใจแต่ไม่ข่มขู่, โมเดิร์นแต่ไม่เย็นชา.\n\nระบบวางอยู่บนพื้นเย็นนวล (Cool Mist #F8F7FA) กับการ์ดสีขาว ขอบโค้งนุ่ม (6–8px) และเงาฟุ้งบางๆ ที่ผสมหมึกสีพลัม. ม่วงมั่นใจ (#7367F0) เป็นเสียงหลักของปุ่ม/ลิงก์/โฟกัส ส่วนเขียว Verified (#28C76F) เป็นสีที่มีความหมายเชิงแบรนด์มากที่สุด — มันคือสีของ 'เชื่อได้'. ตัวอักษร Sarabun ตัวเดียวแบกทุกบทบาทตั้งแต่ heading ถึง label โดยเล่นน้ำหนัก 400/500 เป็นหลัก.\n\nระบบนี้ปฏิเสธ: ความแข็งทื่อแบบฟอร์มธนาคาร, เทมเพลต AI-SaaS โหลๆ (ไล่สีม่วง, การ์ดตัวเลขใหญ่, กริดไอคอนเหมือนกันเป๊ะ, eyebrow ตัวพิมพ์ใหญ่จิ๋ว, gradient text), และความจัดจ้านแบบ crypto/web3 (นีออนบนดำ, อนิเมชั่นเร่งเร้า). ม่วงคือ 'accent ทึบ' ไม่ใช่ 'gradient ตกแต่ง'.\n\nDual-skin reality: buyer/landing/public ((marketing)/**, Vuexy) primary = ม่วง #7367F0; seller/admin ((paces)/**, Preline, data-skin=\"default\") primary = น้ำเงิน #236dc9. ทั้งสองใช้ Sarabun เหมือนกัน แต่คนละ palette คนละ breakpoint คนละ radius — และนั่นคือแหล่งบั๊กที่พบบ่อยที่สุดของโปรเจกต์นี้.",
     "keyCharacteristics": [
       "น่าเชื่อถือแบบอบอุ่น — credible โดยไม่เย็นชา",
       "Trust แสดงด้วยสัญญาณจริง ไม่ใช่ badge ตกแต่ง",
       "Mobile-first, ภาษาไทยเรียบง่าย, tap target ใหญ่ (≥44px)",
       "ม่วงเป็น accent ทึบ ≤ ~10% ของจอ; เขียว Verified สื่อความเชื่อใจ",
-      "ขอบโค้งนุ่ม, เงาฟุ้งบาง, ฟอนต์เดียว Anuphan ทุก surface"
+      "ขอบโค้งนุ่ม, เงาฟุ้งบาง, ฟอนต์เดียว Sarabun ทุก surface"
     ],
     "rules": [
       {
@@ -584,7 +584,7 @@
       },
       {
         "name": "The One Family Rule",
-        "body": "Anuphan เท่านั้นทุก surface ทุก subdomain (ยกเว้น monospace + icon font). ห้าม hardcode ฟอนต์อื่น.",
+        "body": "Sarabun เท่านั้นทุก surface ทุก subdomain (ยกเว้น monospace + icon font). ห้าม hardcode ฟอนต์อื่น.",
         "section": "typography"
       },
       {
@@ -594,7 +594,7 @@
       },
       {
         "name": "The No-Mono-On-Thai Rule",
-        "body": "font-mono ฆ่า Anuphan — glyph ไทยตกไป fallback ที่ไม่มีในตระกูล. ใช้ monospace เฉพาะ code block จริง. อยากได้ตัวเลขเรียงคอลัมน์ให้ใช้ tabular-nums ไม่ใช่เปลี่ยน family.",
+        "body": "font-mono ฆ่า Sarabun — glyph ไทยตกไป fallback ที่ไม่มีในตระกูล. ใช้ monospace เฉพาะ code block จริง. อยากได้ตัวเลขเรียงคอลัมน์ให้ใช้ tabular-nums ไม่ใช่เปลี่ยน family.",
         "section": "typography"
       },
       {
@@ -646,12 +646,12 @@
     "dos": [
       "Do ใช้ Confident Violet #7367F0 เป็นสีทึบสำหรับ action/ลิงก์/โฟกัส ≤ ~10% ของจอ.",
       "Do สงวน Verified Green #28C76F ไว้กับความเชื่อใจที่ยืนยันแล้วเท่านั้น (verified/สำเร็จ/ผ่าน).",
-      "Do ใช้ Anuphan ทุก element ทุก surface; ลำดับชั้นด้วย scale + น้ำหนัก 400/500.",
+      "Do ใช้ Sarabun ทุก element ทุก surface; ลำดับชั้นด้วย scale + น้ำหนัก 400/500.",
       "Do ใช้ขอบมน 6–8px, เงาฟุ้งผสมหมึกพลัม, พื้น Cool Mist + การ์ด Paper.",
       "Do ใช้ sentence case กับปุ่ม/label; เขียน label เป็น กริยา+กรรม (เช่น \"ยืนยันรับของ\" ไม่ใช่ \"ตกลง\").",
       "Do ผ่าน WCAG 2.1 AA: body contrast ≥4.5:1, focus state ชัด, tap target ≥44px, รองรับ prefers-reduced-motion, ค่า default ขนาด/spacing ใหญ่หน่อยเพื่อกลุ่ม digital-literacy ต่ำ/ผู้สูงวัย.",
       "Do เช็กว่าอยู่สกินไหนก่อนเขียน responsive class — md: คนละเลขสองฝั่ง.",
-      "Do ใช้ icon จริงจาก @iconify/react (ชื่อ tabler) ทุกจุดที่อยากได้สัญลักษณ์."
+      "Do ใช้ icon จริงทุกจุดที่อยากได้สัญลักษณ์ — ชุด Solar Linear (เขียนชื่อ tabler ผ่าน wrapper Icon · docs/conventions/solar-icons.md)."
     ],
     "donts": [
       "Don't ทำหน้าตาแบบเทมเพลต AI-SaaS โหลๆ: ไล่สีม่วง gradient ตกแต่ง, การ์ดตัวเลขใหญ่ (hero-metric template), กริดไอคอน+หัว+ข้อความเหมือนกันเป๊ะซ้ำๆ, eyebrow ตัวพิมพ์ใหญ่จิ๋วเหนือทุก section, gradient text.",
@@ -659,7 +659,7 @@
       "Don't ทำแบบ crypto/web3 จัดจ้าน: นีออนบนดำ, ไล่สีรุนแรง, copy ไฮป์, อนิเมชั่นเร่งเร้า.",
       "Don't ใช้ border-left/border-right >1px เป็นแถบสีตกแต่งบนการ์ด/alert/list. ข้อยกเว้นที่ยอมรับ: border-s-3 border-{semantic} ยกเว้นให้เฉพาะ (paces)/** (seller/admin) — ไม่ถือเป็น finding (Impeccable audit 2026-07-22, user decision). buyer/Vuexy (marketing)/** ยังห้ามตามเดิม.",
       "Don't ใช้เขียวกับสถานะที่ยังไม่ยืนยัน — สัญญาณ trust จะเฟ้อ.",
-      "Don't ซ้อนการ์ดในการ์ด, ใช้ดำ #000, หรือ hardcode ฟอนต์อื่นนอกจาก Anuphan.",
+      "Don't ซ้อนการ์ดในการ์ด, ใช้ดำ #000, หรือ hardcode ฟอนต์อื่นนอกจาก Sarabun.",
       "Don't ใช้ ALL CAPS กับข้อความไทย หรือ placeholder เทาจางที่ตก contrast.",
       "Don't ใส่ choreography page-load ในฝั่ง product (seller/admin) — โหลดเข้างานทันที.",
       "Don't ใช้ emoji เป็น icon ที่ไหนก็ตามใน UI — รวมตัวที่ 'ดูเหมือน icon'. จุดที่ควรมี icon แต่สเปกไม่ระบุตัว ให้ถามก่อน ห้ามเดา.",

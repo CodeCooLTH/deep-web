@@ -14,7 +14,7 @@
 | 2 | ห้าม `component={Link}` ใน server component → LinkButton/LinkChip | `rsc-mui-nav` |
 | 3 | commit ที่แตะ UI ต้องมีบรรทัด `Base: theme/...` | `ui-theme-sourcing` |
 | 4 | phase ≥3 tasks = agent team (Planner→Developer→Reviewer→QA→Controller) + retro | `agent-team-phase` |
-| 5 | font Anuphan เท่านั้น (ยกเว้น monospace code + icon font) | `ui-theme-sourcing` |
+| 5 | font Sarabun เท่านั้น (ยกเว้น monospace code + icon font) | `ui-theme-sourcing` |
 | 6 | ref จาก user: asset/content ตาม ref · layout/skin ตาม theme ปัจจุบัน · ไม่ชัด → ถาม | `ui-theme-sourcing` |
 | 7 | `(paces)/**` ประกอบจาก Paces primitive — ห้าม arbitrary Tailwind (`text-[..]`/hex/`shadow-[]`) เว้นมี comment กำกับบรรทัดเดียวกัน; ม่วง #7367F0 = buyer เท่านั้น | reviewer grep |
 | 8 | frontend ทุกชิ้นผ่าน `safepay-ux` ก่อน (อ่าน DESIGN.md + PRODUCT.md + `.impeccable/design.json` + playbook impeccable หา path ด้วย `find ~/.claude/plugins/cache/impeccable -path '*skills/impeccable/reference' -type d`) · หลัง build รัน `/impeccable critique` + `clarify` ก่อน mark complete | Controller |
@@ -48,6 +48,8 @@ SafePay เป็นระบบสร้างความน่าเชื่
   - [[docs/conventions/rsc-mui-navigation]] — RSC + MUI + next/link
   - [[docs/conventions/date-format]] — วันที่ใช้ `formatDate`/`formatDateTime` (`src/lib/format-date.ts`) เท่านั้น
   - [[docs/conventions/no-emoji-use-icons]] — emoji ห้าม, icon ไม่ระบุ → ถาม
+  - [[docs/conventions/solar-icons]] — ไอคอน = Solar Linear: เขียนชื่อ tabler ผ่าน wrapper · ชื่อใหม่เพิ่มคู่ใน `icon-map.ts`
+  - [[docs/conventions/sarabun-font]] — ฟอนต์ = Sarabun (`src/lib/fonts.ts`) · ที่อ่าน CSS var ไม่ได้ใช้ `FONT_STACK`
   - [[docs/conventions/impeccable-design]] — งาน UI ยึด `.impeccable/design.json` + `DESIGN.md`
   - [[docs/conventions/enum-value-removal]] — ลบค่า enum: grep ทั้ง repo + ขยาย type ให้ tsc บังคับ
   - [[docs/conventions/root-served-assets-and-proxy]] — ไฟล์ root ใหม่ต้องเพิ่มนามสกุลใน `src/proxy.ts`
@@ -104,7 +106,7 @@ SafePay เป็นระบบสร้างความน่าเชื่
 - **Auth:** NextAuth.js v4 (`FacebookProvider` + `phone-otp` CredentialsProvider + `seller-credentials` CredentialsProvider bcrypt)
 - **Validation:** Valibot (backend/API), Yup (frontend react-hook-form)
 - **Form:** React Hook Form + `@hookform/resolvers`
-- **Icons:** `@iconify/react` (on-demand) — use tabler icon names (e.g. `tabler-phone-check`)
+- **Icons:** Solar Linear ทั้งระบบ — เขียนชื่อ tabler ผ่าน wrapper `Icon` แล้ว `src/lib/icon-map.ts` แปลงให้ (`docs/conventions/solar-icons.md`)
 - **Charts:** ApexCharts, ECharts, Chart.js (wrappers in `src/components/wrappers/`) — **chart ใน `(paces)/**` ต้อง copy structure จาก `theme/paces/Admin/TS/src/app/(admin)/widgets/charts/components/` และผ่าน `ApexChart` wrapper เสมอ (Hard Rule 10)**
 - **Alerts:** react-toastify (mounted once in `(marketing)/ToastMount.tsx`)
 - **Testing:** Vitest
@@ -116,7 +118,7 @@ SafePay เป็นระบบสร้างความน่าเชื่
 src/
 ├── app/
 │   ├── (marketing)/           # Vuexy route group (buyer + landing + public)
-│   │   ├── layout.tsx         # MUI ThemeProvider + Anuphan font + ToastMount
+│   │   ├── layout.tsx         # MUI ThemeProvider + Sarabun font + ToastMount
 │   │   ├── auth/              # sign-in, sign-up, verify-otp
 │   │   ├── dashboard/         # (→ to be wrapped in (buyer-app)/ per R2)
 │   │   ├── orders/            # same
@@ -164,14 +166,14 @@ theme/
 
 - **Language:** TypeScript strict mode; UI copy ภาษาไทย
 - **เอกสารทั้งหมดใช้ภาษาไทยเป็นหลัก** — retros (`docs/retro/`), convention docs (`docs/conventions/`), commit message bodies, code comments อธิบาย "ทำไม" ใช้ภาษาไทยเป็น default ยกเว้น: file paths, class/function names, library names (Next.js, Prisma, Vuexy, Paces, TanStack), technical jargon ที่ไม่มีคำแปลไทยที่ชัดเจน (RSC, JWT, OAuth, OTP), commit hashes
-- **Font:** Anuphan (Google Fonts) — buyer/landing via `next/font`; Noto Sans Thai reference only
+- **Font:** Sarabun (local `next/font/local` ใน `src/lib/fonts.ts`, เคาะ 2026-12-04 แทน Anuphan) — ทุก surface
 - **Mobile-first:** Tailwind breakpoints (`sm:`/`md:`/`lg:`)
 - **Service layer** (`src/services/`) is separated from API layer (`src/app/api/`)
 - **Input validation:**
   - Backend (API routes): Valibot schemas from `src/lib/validations.ts`
   - Frontend (forms): Yup + `@hookform/resolvers`
 - **No Redux** — use Server Components + React state/context
-- **Icons:** use `@iconify/react` with tabler names — never bundle a static icon set
+- **Icons:** เขียนชื่อ tabler ผ่าน `@/components/wrappers/Icon` (ห้าม import `@iconify/react` ตรง — ใช้ `RawIcon`) · แสดงผลเป็น **Solar Linear** ผ่านตาราง `src/lib/icon-map.ts` (user 2026-12-04 ตาม GoChat) — ไอคอน tabler ใหม่ต้องเพิ่มคู่ในตาราง + รัน `npx tsx scripts/build-solar-icon-css.ts` · ดู [[docs/conventions/solar-icons]]
 - **Commit granularity:** one task/feature = one commit. Cite `Base:` theme file for UI commits (see Hard Rule 3).
 - **QA:** Chrome DevTools MCP (`mcp__chrome-devtools__*` tools) is the baseline E2E check for UI tasks. curl + type-check alone are insufficient.
 

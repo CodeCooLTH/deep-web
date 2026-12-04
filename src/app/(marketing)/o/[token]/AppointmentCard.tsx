@@ -33,7 +33,7 @@ import Typography from '@mui/material/Typography'
 import SectionTitle from './SectionTitle'
 import { toast } from 'react-toastify'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import CustomTextField from '@core/components/mui/TextField'
 import {

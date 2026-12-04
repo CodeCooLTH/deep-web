@@ -68,7 +68,7 @@ export default function ChatNavRail({ items }: { items: MenuItemType[] }) {
           recalculate ทำให้กล่อง scroll หดเท่าเนื้อหา (docs/conventions/scroll-container-clips-popovers.md) */}
       <div className="relative min-h-0 grow" id="sidenav-menu">
         <SimpleBar className="size-full" scrollableNodeProps={{ className: '!h-full' }}>
-          <AppMenu items={items} />
+          <AppMenu items={items} grouped />
         </SimpleBar>
       </div>
     </aside>

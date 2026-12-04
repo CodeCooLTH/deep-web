@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Anuphan } from 'next/font/google'
+import { fontVariables } from '@/lib/fonts'
 import Script from 'next/script'
 
 import { Analytics } from '@vercel/analytics/next'
@@ -13,14 +13,6 @@ import { getLocale } from '@/i18n/server'
 import { SITE_ICONS } from '@/lib/site-icons'
 
 import '@/assets/css/app.css'
-
-// โหลด Anuphan ผ่าน next/font เพื่อให้ CSS variable --font-anuphan ตรงกับฝั่ง marketing
-const anuphan = Anuphan({
-  subsets: ['thai', 'latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
-  variable: '--font-anuphan',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: {
@@ -85,7 +77,7 @@ export default async function RootLayout({
       data-sidenav-size="on-hover-active"
       data-layout-width="fluid"
       dir="ltr"
-      className={anuphan.variable}
+      className={fontVariables}
     >
       <body className="antialiased">
         {/* feat 00018 (TextScaleToggler, /inbox topbar) — กันจอกระพริบตอนโหลด (flash of wrong

@@ -265,7 +265,7 @@
     "src/app/api/uploads/ticket/route.ts": "27a5ad433d5dbe2c",
     "src/app/(paces)/seller/(chat)/_components/AppointmentSummarySheet.tsx": "465dd893c7fbc129",
     "src/app/(paces)/seller/(chat)/_components/ChatHeader.tsx": "a1a466fa7d4dad96",
-    "src/app/(paces)/seller/(chat)/_components/ChatNavRail.tsx": "6940ecd4fbd55545",
+    "src/app/(paces)/seller/(chat)/_components/ChatNavRail.tsx": "ea56384a2863e829",
     "src/app/(paces)/seller/(chat)/_components/ChatNoPermission.tsx": "1eb3a2f39cbb21ab",
     "src/app/(paces)/seller/(chat)/_components/ChatPresenceTracker.tsx": "305a9ab2cd05ff01",
     "src/app/(paces)/seller/(chat)/_components/ChatRail.tsx": "a72345785e883ce3",

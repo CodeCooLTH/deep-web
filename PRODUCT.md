@@ -82,7 +82,7 @@ brand
 
 - **ชื่อการค้าคือ "Deep"** — UI copy ทุกจุดใช้ Deep. "SafePay" เป็น internal codename เท่านั้น (repo, identifier, ตาราง DB) และต้องไม่โผล่ให้ผู้ใช้เห็น.
 - **โดเมน:** prod `deepthailand.app`, dev `deepth.local`.
-- **ฟอนต์ Anuphan ตัวเดียวทุก surface ทุก subdomain ทุกสกิน** (ยกเว้น monospace ใน code block + icon font) — `docs/conventions/anuphan-font.md`.
+- **ฟอนต์ Sarabun ตัวเดียวทุก surface ทุก subdomain ทุกสกิน** (ยกเว้น monospace ใน code block + icon font) — `docs/conventions/sarabun-font.md`.
 - **ห้าม emoji ใน UI ทุกจุด** — ใช้ icon จริงเท่านั้น. จุดที่ควรมี icon แต่สเปกไม่ระบุตัว ต้องถามก่อน ห้ามเดา — `docs/conventions/no-emoji-use-icons.md`.
 - **สองสกินในโค้ดเบสเดียว:** buyer/landing/public = Vuexy (ม่วง `#7367F0`); seller/admin = Paces (น้ำเงิน `#236dc9`). ห้ามข้ามสีระหว่างสกิน.
 
@@ -135,4 +135,4 @@ Deep **ต้องไม่ดูเหมือน**:
 
 - **AA baseline:** body contrast ≥4.5:1 (large/bold ≥3:1, placeholder ก็ 4.5:1), คีย์บอร์ดใช้งานได้ครบ, focus state ชัดทุก interactive, รองรับ `prefers-reduced-motion`, tap target ≥44px.
 - **เข้าถึงพิเศษ:** ค่า default ขนาดตัวอักษร/spacing ใหญ่กว่าค่ามาตรฐานเล็กน้อย, copy ภาษาไทยเรียบง่ายมาก (อ่านออกแม้ไม่คุ้นศัพท์ออนไลน์), tap target ใหญ่, ลด jargon ให้เหลือน้อยสุด, ลำดับความสำคัญข้อมูลชัดเพื่อไม่ให้สับสน.
-- **ฟอนต์:** Anuphan เท่านั้นทุก surface (ดู `docs/conventions/anuphan-font.md`) — รองรับไทยเต็มช่วงน้ำหนัก 100–700.
+- **ฟอนต์:** Sarabun เท่านั้นทุก surface (ดู `docs/conventions/sarabun-font.md`) — น้ำหนัก 400/500/600.

@@ -20,7 +20,7 @@ import { useSession } from 'next-auth/react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { toast } from 'react-toastify'
 
 import CustomAvatar from '@core/components/mui/Avatar'

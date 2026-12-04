@@ -5,7 +5,7 @@
  * Base: src/app/(paces)/seller/(fullscreen)/orders/[token]/receipt/PrintButton.tsx (ท่าเดียวกัน แต่เป็นปุ่ม MUI ของฝั่งลูกค้า)
  */
 import Button from '@mui/material/Button'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 export default function PrintReceiptButton() {
   return (

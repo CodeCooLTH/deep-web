@@ -18,7 +18,7 @@ import { useState } from 'react'
 import Card from '@mui/material/Card'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { badgeIconName } from '@/lib/badge-icons'
 

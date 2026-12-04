@@ -17,7 +17,7 @@ import { redirect } from 'next/navigation'
 
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { LinkButton } from '@/app/(marketing)/_components/mui-link'
 import { authOptions } from '@/lib/auth'

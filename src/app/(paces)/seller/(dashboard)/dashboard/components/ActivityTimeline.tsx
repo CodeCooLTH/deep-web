@@ -20,7 +20,7 @@
  */
 
 import Link from 'next/link'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { formatDateTime } from '@/lib/format-date'
 import type { ActivityItem } from '@/services/activity.service'
 import { getT } from '@/i18n/server'

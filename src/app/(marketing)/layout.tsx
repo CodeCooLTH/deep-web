@@ -1,6 +1,6 @@
 // Next Imports
+import { fontVariables } from '@/lib/fonts'
 import type { Metadata, Viewport } from 'next'
-import { Anuphan } from 'next/font/google'
 import Script from 'next/script'
 
 // Vercel Imports
@@ -33,13 +33,6 @@ import './marketing.css'
 // Google Analytics 4 measurement ID
 const GA_MEASUREMENT_ID = 'G-TB854DJZX4'
 
-const anuphan = Anuphan({
-  subsets: ['thai', 'latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
-  variable: '--font-anuphan',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
   title: 'Deep — ซื้อขายออนไลน์อย่างมั่นใจ',
   description:
@@ -71,7 +64,7 @@ export default async function MarketingRootLayout({ children }: ChildrenType) {
   const systemMode = await getSystemMode()
 
   return (
-    <html id="__next" lang="th" dir={direction} className={anuphan.variable} suppressHydrationWarning>
+    <html id="__next" lang="th" dir={direction} className={fontVariables} suppressHydrationWarning>
       <body className="marketing-body flex is-full min-bs-full flex-auto flex-col">
         <InitColorSchemeScript attribute="data" defaultMode={systemMode} />
         <NextAuthProvider basePath={process.env.NEXTAUTH_BASEPATH}>

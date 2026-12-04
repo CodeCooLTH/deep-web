@@ -26,7 +26,7 @@ theme mapping: buyer+landing+public `src/app/(marketing)/**` → Vuexy `theme/vu
 ## Validation/แนวทาง project
 - Backend API: Valibot จาก `src/lib/validations.ts`. Frontend form: Yup + @hookform/resolvers.
 - Service layer (`src/services/`) แยกจาก API (`src/app/api/`). No Redux.
-- Icons: `@iconify/react` tabler names. UI copy ไทย. comment "ทำไม" เป็นไทย.
+- Icons: ชื่อ tabler ผ่าน wrapper `@/components/wrappers/Icon` (ห้าม import `@iconify/react` ตรง — ใช้ `RawIcon`) → แสดงเป็น Solar Linear ผ่าน `src/lib/icon-map.ts`; ชื่อ tabler ใหม่ต้องเพิ่มคู่ในตาราง + รัน `npx tsx scripts/build-solar-icon-css.ts` (`docs/conventions/solar-icons.md`). ฟอนต์ = Sarabun (`src/lib/fonts.ts`) ห้าม hardcode ชื่อฟอนต์. UI copy ไทย. comment "ทำไม" เป็นไทย.
 - Next.js 16 มี breaking changes — อ่าน `node_modules/next/dist/docs/` ที่เกี่ยวข้องก่อนเขียน (ดู AGENTS.md).
 
 ## Done criteria

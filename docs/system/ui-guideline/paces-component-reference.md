@@ -2,7 +2,7 @@
 
 > Source of truth: `theme/paces/Docs/index.html` + CSS จริงใน `theme/paces/Admin/TS/src/assets/css/custom/` + page examples ใน `theme/paces/Admin/TS/src/app/(admin)/ui/` และ `apps/ecommerce/`
 > ใช้กับ **seller/admin เท่านั้น** (buyer/landing = Vuexy → `theme/vuexy/documentation.html`)
-> Font = **Anuphan** (SafePay override; theme default Nunito ห้ามใช้)
+> Font = **Sarabun** (SafePay override; theme default Nunito ห้ามใช้)
 > สร้างโดย safepay-ux 2026-06-15 (Hard Rule 8 — อ้างอิงก่อนทำ frontend seller/admin)
 
 ---
@@ -70,7 +70,7 @@ Source: `theme/paces/Admin/TS/src/app/(admin)/ui/dropdowns/page.tsx`
 import FilterDropdown from '@/components/safepay/FilterDropdown'
 
 <FilterDropdown
-  icon="truck"              // tabler icon นำหน้าปุ่ม (ไม่ส่ง = ไม่มี icon เช่น page size)
+  icon="truck"              // ชื่อ tabler (แสดงเป็น Solar ผ่าน icon-map) นำหน้าปุ่ม (ไม่ส่ง = ไม่มี icon เช่น page size)
   defaultLabel="สถานะ"      // label บนปุ่มตอนยังไม่กรอง (ไม่ส่ง = โชว์ label option ที่ match เสมอ)
   resetValue="All"          // ค่าที่ถือว่า "ยังไม่กรอง" → ปุ่ม neutral + defaultLabel
   value={current}           // ค่าที่เลือกอยู่

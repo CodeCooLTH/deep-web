@@ -26,7 +26,7 @@ import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 
 import { ChannelStrip, type OfficialChannel } from '@/views/pages/user-profile/v2/OfficialChannels'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { infoBoxSx } from './card-padding'
 import { ORDER_TWO_COL_MQ } from './content-width'

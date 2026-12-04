@@ -11,7 +11,7 @@
  * BadgesTable.tsx ทำกับ BadgeAvatar แต่ admin file นั้นเป็น 'use client' ทั้งไฟล์อยู่แล้ว)
  */
 
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import { LUCIDE_FOR_BADGE, FALLBACK_LUCIDE } from '../_constants/badge-icons'
 import { useState } from 'react'
 

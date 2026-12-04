@@ -11,7 +11,7 @@
  *   dedupe case-insensitive, debounced fetch (200ms), AbortController กัน race condition
  *   layout wrapper: px-3 py-2.5 borderless compact, mobile + desktop visible
  */
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { pacesToast } from '@/lib/paces-toast'
 

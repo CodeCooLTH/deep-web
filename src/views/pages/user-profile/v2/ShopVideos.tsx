@@ -21,7 +21,7 @@
  */
 import { useEffect, useState } from 'react'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { type VideoProvider } from '@/lib/shop-video'
 

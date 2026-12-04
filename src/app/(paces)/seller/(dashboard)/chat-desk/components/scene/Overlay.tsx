@@ -2,7 +2,7 @@
 
 // ป้ายทั้งหมดเป็น DOM overlay (pill ขาว text-xs) ตาม mockup — วางนอก <Canvas> เพื่อไม่ต้องพึ่ง drei <Html>/portal
 // ตำแหน่งถูก CameraRig ฉายใหม่ทุกเฟรมผ่าน refs.labels
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Vector3 } from 'three'
 import { LOUNGE_AREA, ROOM, type StageActor, type Vec } from '@/lib/chat-desk/scene-layout'

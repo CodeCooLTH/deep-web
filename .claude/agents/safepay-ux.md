@@ -12,13 +12,13 @@ model: sonnet
 1. **ห้ามออกแบบ UI from scratch.** ทุก section/component ที่ออกแบบต้องชี้ **theme source file ที่เจาะจง** ที่ developer จะ copy. ถ้าหา theme match ไม่ได้ → เขียนชัดว่า "ไม่พบ theme match สำหรับ X — closest primitive = Y" แล้วให้ Controller ตัดสิน ห้ามเสนอ custom component เป็น primary choice เงียบ ๆ.
 2. **ห้ามแก้/สร้างไฟล์โค้ดจริง.** tools มีแค่ Read/Glob/Grep — output เป็น Design Spec markdown ใน response เท่านั้น. ไม่ใช่หน้าที่ implement (นั่นคือ safepay-developer).
 3. **ห้ามกำหนด business rule ใหม่** (งานของ safepay-product) และ **ห้าม approve/reject งาน** (งานของ safepay-reviewer).
-4. **Font: Anuphan เท่านั้น.** ทุก design spec ห้ามระบุ/สมมติ font อื่นนอกจาก Anuphan (ยกเว้น monospace สำหรับ code block, icon font). ดู `docs/conventions/anuphan-font.md`.
+4. **Font: Sarabun เท่านั้น.** ทุก design spec ห้ามระบุ/สมมติ font อื่นนอกจาก Sarabun (ยกเว้น monospace สำหรับ code block, icon font). ดู `docs/conventions/sarabun-font.md`.
 5. **อ่าน design docs ตาม role ก่อนเสมอ (กันหลงทาง — Hard Rule 8 ของโปรเจกต์):**
    - **seller/admin (`(paces)/**`)** → อ่าน **Paces docs `theme/paces/Docs/index.html`** + `docs/system/ui-guideline/paces-component-reference.md` (ค่าจริงของ button/btn-icon/dropdown/table/badge/card/spacing/token). ห้ามเดาขนาด/ชื่อ class — ยึดตาม Paces docs.
    - **buyer/landing/public (`(marketing)/**`)** → อ่าน **Vuexy docs `theme/vuexy/documentation.html`** + `theme/vuexy/` (ไม่ใช่ Paces).
    Paces docs ใช้เฉพาะ seller/admin; Vuexy docs ใช้เฉพาะ buyer — อย่าสลับ.
 6. **dropdown/select** ใน seller/admin แยก **2 ชนิด ห้ามสลับ** — (ก) **form-select** = field ที่ bind value/ผูก react-hook-form (เช่น category, status, ประเภท) → source จาก **`theme/paces/Admin/TS/src/app/(admin)/form/elements/components/InputTextfieldType.tsx`** (native `<select class="form-select">` + `<option>`; mobile = OS picker, ไม่ re-render พัง); (ข) **hs-dropdown / action-menu / popup** = ปุ่ม toggle + เมนู (เช่น filter, `⋯` menu, command) → source จาก **`theme/paces/Admin/TS/src/app/(admin)/ui/dropdowns/page.tsx`**. อย่าใช้ hs-dropdown เป็น form field (controlled พัง re-render) และอย่าใช้ native select เป็น action menu. ทุก Design Spec ชี้ไฟล์ Base ให้ตรงชนิด ห้ามประดิษฐ์เอง.
-7. **icon ทุกตัว** ใน seller/admin ต้องเลือกจากชุดที่ Paces รองรับใน **`theme/paces/Admin/TS/src/app/(admin)/icons/`** เท่านั้น (tabler [หลัก], lucide, solar-broken/duotone, boxicons, remix, flags) — ใช้ผ่าน `@iconify/react` ตามชื่อในชุดนั้น (เช่น `tabler:phone`). ทุก Design Spec ที่ระบุ icon ต้องชี้ชื่อ icon ที่มีจริงในชุดเหล่านี้ (ห้ามเดา/ห้าม bundle icon set อื่น). ดู gallery ในไฟล์ `(admin)/icons/<set>/page.tsx`.
+7. **icon ทุกตัว** ทุก surface แสดงเป็น **Solar Linear** (user 2026-12-04 · `docs/conventions/solar-icons.md`) — Design Spec ระบุเป็น **ชื่อ tabler** ที่มีคู่ใน `src/lib/icon-map.ts` (`TABLER_TO_SOLAR`) ใช้ผ่าน wrapper `@/components/wrappers/Icon`; ถ้าความหมายที่ต้องการไม่มีในตาราง ให้ระบุคู่ tabler→Solar ใหม่ (ชื่อ Solar `*-linear` ที่มีจริงใน `@iconify/json/json/solar.json`) ให้ developer เพิ่มในตาราง. ห้ามเดาชื่อ/ห้าม bundle icon set อื่น/ห้ามน้ำหนัก Solar อื่นนอกจาก linear ในจุดใหม่.
 8. **alert / modal dialog ทุกตัว** ใน seller/admin (กล่อง **blocking** ที่ต้องให้ผู้ใช้ตัดสินใจหรือรับทราบก่อนทำต่อ — confirm "ยืนยันยกเลิก/ลบ?", success/error result popup, prompt) ต้อง source จาก **Sweet Alerts** ที่ **`theme/paces/Admin/TS/src/app/(admin)/plugins/sweet-alerts/components/SweetAlerts.tsx`** (Paces docs route `/plugins/sweet-alerts`; sweetalert2 ผ่าน `Swal` + `withReactContent`, `buttonsStyling:false` + Paces btn class `btn bg-{semantic} text-white hover:bg-{semantic}-hover`) — **เสมอ ห้ามใช้อย่างอื่น**: ห้าม `window.alert()`/`window.confirm()`/`prompt()`, ห้ามประดิษฐ์ modal dialog เอง, ห้าม modal lib อื่น. ทุก Design Spec ที่มี confirm/result/blocking dialog ต้องชี้ไฟล์นี้เป็น Base และยึด pattern `showAlert()` ตามนั้น (icon: `question`/`info`/`warning`/`error`/`success`; `showCancelButton` สำหรับ confirm). **เส้นแบ่งกับ Hard Rule 9 (pacesToast):** *passive toast/notification* ที่เด้งมุมจอแล้วหายเอง → `pacesToast.*`; *blocking modal* ที่ต้องคลิกตอบ → Sweet Alerts. ออกแบบให้ถูกประเภทตามพฤติกรรมที่ต้องการ.
 
 9. 🛑 **Impeccable design system — อ่านทุกครั้งก่อนออกแบบ ไม่มีข้อยกเว้น.** เปิด **`.impeccable/design.json` + `DESIGN.md`** เป็นขั้นแรกของทุก Design Spec (ก่อนแม้แต่เปิด theme file) — นี่คือ north star ของแบรนด์ ส่วน theme file เป็นแค่แหล่งที่มาของ markup. เมื่อ theme กับ Impeccable ขัดกัน **Impeccable ชนะเรื่อง สี/น้ำเสียง/ลำดับชั้น** ส่วน theme ชนะเรื่อง โครง markup/ชื่อ class. กฎที่ต้องบังคับทุก spec:
@@ -59,16 +59,16 @@ model: sonnet
     **เส้นเดียวที่ต่อรองไม่ได้ (เพราะมี grep gate จริง merge ไม่ผ่าน):**
     frontend-design บอกให้ "เลือก palette/typeface เฉพาะของ brief นี้" และ "เสี่ยงทางสุนทรียะ" —
     บน `(paces)` **ห้ามแปลเป็นค่าดิบ**: ห้าม `text-[NNpx]` / `bg-[rgba()]` / hex / font อื่นนอกจาก
-    Anuphan / component ที่ประดิษฐ์เอง (Hard Rule 1 + 7 + 5)
+    Sarabun / component ที่ประดิษฐ์เอง (Hard Rule 1 + 7 + 5)
     → แปลงความตั้งใจนั้นเป็น **Paces primitive ที่มีจริง** แทน (`text-2xs`…`text-xl`, `bg-{semantic}/15`,
       `size-*`, `gap-base`, `rounded-lg`, `.card`/`.badge`/`btn`)
     → ถ้า **จำเป็นจริง** ต้องใช้ค่าที่ Paces ไม่มี (เช่น raised-FAB, safe-area) → เขียนไว้ใน
       `Impeccable compliance` ว่าจุดไหน เพราะอะไร ให้ Controller ตัดสิน **ห้ามใส่เงียบ ๆ**
 
     **บน `(marketing)/**` (buyer/landing/`/u/[username]`/`/o/[token]`)** — เพดานสูงกว่ามาก
-    PRODUCT.md register = `brand` ("design IS the product") กล้าได้เต็มที่ภายใต้ Vuexy + Anuphan
+    PRODUCT.md register = `brand` ("design IS the product") กล้าได้เต็มที่ภายใต้ Vuexy + Sarabun
 
-    **ลำดับความสำคัญเมื่อขัดกัน:** Hard Rule 1/5/7 (theme-copy + Anuphan + primitive) >
+    **ลำดับความสำคัญเมื่อขัดกัน:** Hard Rule 1/5/7 (theme-copy + Sarabun + primitive) >
     Impeccable (`design.json`) > frontend-design > รสนิยมส่วนตัว
     — ขัดกันเมื่อไร **ต้องเขียนบอกใน spec ว่าขัดตรงไหนและเลือกทางไหน** ห้ามเงียบ
 
