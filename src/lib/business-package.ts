@@ -53,7 +53,17 @@ export function featuresForTier(tier: BusinessPackageTier): string[] {
 }
 
 export const BUSINESS_PACKAGE_RENEWAL_PERIOD_DAYS = 30
-export const BUSINESS_PACKAGE_ADVANCE_WARNING_DAYS = 3
+export const BUSINESS_PACKAGE_ADVANCE_WARNING_DAYS = 7 // 00098 A: 3 → 7 ให้ตรงกับแจ้งเตือน D7
+
+/**
+ * เหลืออีกกี่วัน "ปฏิทินเวลาไทย" ระหว่าง now กับ target (ไม่ใช่ Math.ceil ของชั่วโมง)
+ * ทำไม: cron รัน 03:00 น. แต่ร้านหมดอายุ 09:55 น. — ใช้ชั่วโมงจะได้ 8 วันในวัน D-7 แล้วพลาดเกณฑ์
+ * ไทยไม่มี DST (UTC+7 คงที่) จึงเลื่อน 7 ชม. แล้วหารวันได้ตรง ๆ
+ */
+export function bkkCalendarDaysUntil(target: Date, now: Date = new Date()): number {
+  const day = (d: Date) => Math.floor((d.getTime() + 7 * 3_600_000) / 86_400_000)
+  return day(target) - day(now)
+}
 export const BUSINESS_LOCK_GRACE_DAYS = 30      // LOCKED_GRACE → SOFT_DELETED
 export const BUSINESS_DELETE_RETENTION_DAYS = 30 // SOFT_DELETED → PURGED
 

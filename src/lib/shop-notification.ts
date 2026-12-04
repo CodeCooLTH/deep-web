@@ -31,6 +31,9 @@ const serviceJob = (icon: string, feedIcon: string, colorClass: string): ShopNot
 })
 
 const STYLES: Record<string, ShopNotificationStyle> = {
+  // 00098 A — แพ็กเกจ: ใกล้หมด = warning · หมดแล้ว/ก่อนลบร้าน = danger · แตะแล้วไป /business (ไม่ผูกร้าน เพราะแพ็กเกจเป็นของเจ้าของ)
+  package_expiry: { icon: 'alert-triangle', feedIcon: 'solar:danger-triangle-bold-duotone', colorClass: 'text-warning', href: '/business' },
+  package_expired: { icon: 'alert-triangle', feedIcon: 'solar:danger-triangle-bold-duotone', colorClass: 'text-danger', href: '/business' },
   staff_expense: {
     icon: 'receipt',
     feedIcon: 'solar:bill-list-bold-duotone',

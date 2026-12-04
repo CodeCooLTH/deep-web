@@ -1924,6 +1924,18 @@ Migration `20261010120000_shop_member_roles`: เพิ่มคอลัมน�
 - 🛑 ผู้ซื้อ: `chat-thread-messages.service` ประกอบ orderMap ผ่าน `orderAdFieldsForViewer(o, viewerIsBuyer)` — ผู้ซื้อไม่ได้คีย์ `adId/adTitle/adPhotoFileId` เลย · `/o/[token]` ไม่ส่ง prop แอด
 - HR18: `OrderCardView.tsx` + `chat-thread-messages.service.ts` ถูกเฝ้า → ต้องแก้แชท Native ใน `deep-seller-app` ตาม (parse `adId/adTitle/adPhotoFileId` + แถบ "จากโฆษณา" เหนือหัวการ์ด)
 
+### 6.83 แจ้งเตือนแพ็กเกจ — `ShopPackageReminder` · `Notification.kind` (feature 00098 ช่วง A)
+
+> สถานะ: implement แล้ว · migration `20261204120000_00098_shop_package_reminder` (additive · ตารางใหม่ตารางเดียว) · สเปกเต็ม `docs/20 - Features/00098 - Per-Shop Package Billing/SRS.md`
+
+| ตาราง / ค่า | รายละเอียด |
+|---|---|
+| `ShopPackageReminder` | ledger ส่งแล้ว · `shopId` FK Shop cascade · `userId` FK User cascade · `kind` · `cycleEndsAt` · `notificationId?` FK Notification set null · `pushAttemptedAt?` · `createdAt` · unique `(shopId,userId,kind,cycleEndsAt)` (ใช้เป็นเป้า `ON CONFLICT DO NOTHING`) · index `cycleEndsAt` · CHECK `ShopPackageReminder_kind_check` (`kind IN ('D7','D3','D1','EXPIRED','DELETE_D7','DELETE_D1')`) เป็น SQL ใน migration |
+| `cycleEndsAt` | `D7/D3/D1/EXPIRED` = `BusinessPackageSubscription.nextRenewalAt` · `DELETE_*` = `Shop.packageLockedAt` |
+| `Notification.kind` (เพิ่ม) | `package_expiry` (D7/D3/D1 · กระดิ่ง `text-warning`) · `package_expired` (EXPIRED/DELETE_* · `text-danger`) · `refId = shopId` · `Notification.shopId = ร้าน` · ลิงก์ `/business` |
+| push `data` | `{ type: 'package-expiry', url: '/business' }` |
+| cron | `business-package-lifecycle` phase 4 `sendPackageReminders` (หลัง renewal · ก่อน auto-soft-delete) · response เพิ่ม `reminders` |
+
 ### 6.82 บอทติดตามยอดขาย — `SalesFollowBot` · `SalesFollowBotChannel` · `SalesFollowBotTestRoom` · `SalesFollowRun` · `SalesFollowSend` (feature 00095)
 
 > สถานะ: implement แล้ว · `prisma/schema.prisma` (model `SalesFollow*`) · migration **4 ตัว** (+ต่อขยาย 2026-11-16: `20261117100200_00095_ext_final_action` · `20261117100300_00095_ext_reclaim_control`): `20261117100000_00095_sales_follow_bot` (5 ตารางใหม่ + CHECK + partial unique/index เป็น SQL) · `20261117100100_00095_follow_bot_note_realtime` (แทนที่ฟังก์ชัน `chat_message_realtime_broadcast()` ให้ `type='FOLLOW_BOT_NOTE'` ไม่ยิง `shop_reply` — ไม่แตะ trigger/ข้อมูล) · ตารางใหม่ล้วน ไม่ backfill · ทุกค่าเก็บเป็น String + CHECK (ไม่ใช่ Prisma enum) · 🛑 CHECK/partial index ประกาศใน Prisma ไม่ได้ → ห้าม `db pull`/`migrate dev` (HR13/14) · HR15: push `main` = `migrate deploy` บน prod · local ต้อง apply เอง · ต้นทาง `docs/20 - Features/00095 - Sales Follow Bot/`

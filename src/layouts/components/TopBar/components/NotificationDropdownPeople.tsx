@@ -54,6 +54,9 @@ type NotificationsResponse = {
   unreadCount: number
 }
 
+// 00098 A — แจ้งเตือนแพ็กเกจเป็นระดับบัญชี (shopId null) แต่ลิงก์ไป /business จาก STYLES
+const isPackageKind = (kind: string) => kind === 'package_expiry' || kind === 'package_expired'
+
 // icon + สีตาม kind (spec: chat_message=message-circle primary, badge_earned=award warning, อื่น=bell default)
 function iconForKind(kind: string): { icon: string; className: string } {
   if (kind === 'chat_message') return { icon: 'message-circle', className: 'text-primary' }
@@ -67,7 +70,7 @@ function iconForKind(kind: string): { icon: string; className: string } {
 // แจ้งเตือนของร้าน: ลิงก์รายแถว (service_job_* → /orders/{refId} · 00086 T11) หรือคงที่ตาม kind (staff_expense → /expenses)
 export function deepLinkForKind(item: Pick<NotificationItem, 'kind' | 'refId' | 'shopId'>): string | null {
   if (item.kind === 'chat_message' && item.refId) return `/inbox/${item.refId}`
-  if (item.shopId) return shopNotificationHref(item.kind, item.refId)
+  if (item.shopId || isPackageKind(item.kind)) return shopNotificationHref(item.kind, item.refId)
   return null
 }
 
@@ -272,7 +275,7 @@ const NotificationDropdownPeople = () => {
 
                     <span className="grow min-w-0 text-default-400">
                       <span className="font-medium text-body-color block truncate">{item.title}</span>
-                      <span className="block truncate">{item.body}</span>
+                      <span className={isPackageKind(item.kind) ? 'block line-clamp-2' : 'block truncate'}>{item.body}</span>
                       {item.shopName && isOtherShopNotification(item.shopId, activeShopId) && (
                         <span className="flex items-center gap-1 text-xs min-w-0">
                           <Icon icon="building-store" className="shrink-0" />

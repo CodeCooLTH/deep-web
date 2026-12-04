@@ -36,6 +36,7 @@ import { isShopOwnerRole } from '@/lib/shop-owner'
 import {
   BUSINESS_PACKAGE_TIER_CONFIG,
   BUSINESS_PACKAGE_ADVANCE_WARNING_DAYS,
+  bkkCalendarDaysUntil,
   type BusinessPackageTier,
   type BusinessPackageStatusApp,
 } from '@/lib/business-package'
@@ -65,7 +66,6 @@ import InventoryAdvanceWarningBanner from '../inventory/components/AdvanceWarnin
 import { formatBaht } from '@/lib/format-money'
 export const metadata: Metadata = { title: 'แพ็กเกจของฉัน' }
 
-const DAY_MS = 24 * 60 * 60 * 1000
 
 // badge แพ็กเกจต่อร้าน (Section B) — Base logic: inventory/page.tsx:170-181 (isPro→warning+crown / BASIC→primary)
 // ขยายครอบ NOT_SUBSCRIBED/LOCKED ตาม Design Spec §3 Section B
@@ -294,7 +294,7 @@ export default async function SubscriptionsPage() {
   let advanceNextRenewalAt = ''
   let advanceShortfall = 0
   if (statusApp === 'ACTIVE' && subscription && currentQuotaConfig) {
-    const daysUntilRenewal = Math.ceil((subscription.nextRenewalAt.getTime() - Date.now()) / DAY_MS)
+    const daysUntilRenewal = bkkCalendarDaysUntil(subscription.nextRenewalAt)
     if (daysUntilRenewal <= BUSINESS_PACKAGE_ADVANCE_WARNING_DAYS && balance < currentQuotaConfig.priceBaht) {
       showAdvanceWarning = true
       advanceNextRenewalAt = formatDate(subscription.nextRenewalAt)

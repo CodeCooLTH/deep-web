@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { renewOrLockBusinessPackage } from "@/services/business-package.service";
 import { SUBSCRIPTION_SOURCE } from "@/lib/subscription-source";
+import { sendPackageReminders } from "@/services/package-reminder.service";
 import { autoSoftDeleteLapsedShops, purgeExpiredShops } from "@/services/business-shop.service";
 
 // กัน Vercel Hobby default timeout (10s) — batch renewal/lifecycle อาจใช้เวลานานกว่านั้นถ้า owner/shop เยอะ
@@ -11,7 +12,7 @@ export const maxDuration = 60;
  * POST /api/cron/business-package-lifecycle — Vercel Cron trigger รายวัน (server-to-server เท่านั้น)
  *
  * Auth: Authorization: Bearer {CRON_SECRET} เท่านั้น — ไม่มี session/JWT
- * 3 phase ในคำขอเดียว: renewal → auto-soft-delete (grace หมดอายุ) → purge (tombstone retention หมดอายุ)
+ * 4 phase ในคำขอเดียว: renewal → reminders (phase 4 รันก่อนลบ) → auto-soft-delete (grace หมดอายุ) → purge (tombstone retention หมดอายุ)
  * ดู SDS.md §3.4 / API.md §4.16 / TD-002 (proxy.ts exclude /api/cron/* จาก CSRF Origin-check)
  */
 // 🛑 GET: Vercel Cron ยิง GET เสมอ — export แค่ POST = 405 (cron ไม่รันจริง); export ทั้ง GET+POST alias
@@ -65,6 +66,13 @@ export async function GET(request: Request) {
     }
   }
 
+  // Phase 4 (รันก่อน auto-soft-delete โดยตั้งใจ): แจ้งเตือนหมดอายุ/ก่อนลบ — ต้องหลัง renewal (ใบที่เพิ่งล็อกได้ EXPIRED ทันที
+  // ใบที่เพิ่งต่อสำเร็จไม่ได้ D1 ผิด ๆ) และก่อนลบ เพื่อให้ DELETE_D1 ถึงมือก่อนร้านถูกลบจริง · ล้ม = ไม่ล้ม phase อื่น
+  const reminders = await sendPackageReminders().catch((e) => {
+    console.error("[cron/business-package-lifecycle] reminders error:", e);
+    return { candidates: 0, sent: 0, skippedAlreadySent: 0, pushFailed: 0, errors: 1 };
+  });
+
   // Phase 2: auto soft-delete — shop ที่ lock ด้วยเหตุ grace-eligible เกิน grace period
   const autoSoftDelete = await autoSoftDeleteLapsedShops();
 
@@ -73,6 +81,7 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     renewal: { processed: due.length, renewed, locked, errors: renewalErrors },
+    reminders,
     autoSoftDelete,
     purge,
   });
