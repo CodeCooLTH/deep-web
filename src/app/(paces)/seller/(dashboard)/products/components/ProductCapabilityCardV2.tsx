@@ -14,7 +14,7 @@
 
 import type { UseFormRegister, FieldErrors } from 'react-hook-form'
 import { useState } from 'react'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { FULFILLMENT_MODES, BILLING_MODES } from '@/lib/product-types/registry'
 import type { ProductFormV2Values } from './ProductFormV2.types'
 

@@ -21,7 +21,7 @@ import { useState } from 'react'
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useKeenSlider } from 'keen-slider/react'
 import { toFileUrl } from '@/lib/file-url'
 import 'keen-slider/keen-slider.min.css'

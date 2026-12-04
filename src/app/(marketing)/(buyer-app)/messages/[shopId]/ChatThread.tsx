@@ -44,7 +44,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import Alert from '@mui/material/Alert'
 
 import classnames from 'classnames'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { toast } from 'react-toastify'
 
 import CustomAvatar from '@core/components/mui/Avatar'

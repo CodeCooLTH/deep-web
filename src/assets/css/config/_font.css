@@ -1,7 +1,7 @@
-/* Hard Rule 5 (Anuphan-only) — ดู docs/conventions/anuphan-font.md
+/* Hard Rule 5 (Sarabun-only · user เคาะ 2026-12-04 แทน Anuphan)
  *
- * ฟอนต์ theme อื่นทั้งหมดถูกตัดออกโดยเจตนา (ทุก skin override เป็น Anuphan
- * ผ่าน safepay-overrides.css). Anuphan โหลดผ่าน next/font/google ใน
- * src/app/(paces)/layout.tsx แล้ว (inject --font-anuphan) — จึงไม่ @import
+ * ฟอนต์ theme อื่นทั้งหมดถูกตัดออกโดยเจตนา (ทุก skin override เป็น Sarabun
+ * ผ่าน safepay-overrides.css). Sarabun โหลดผ่าน next/font/local ใน
+ * src/lib/fonts.ts แล้ว (inject --font-latin/--font-thai) — จึงไม่ @import
  * จาก CDN ที่นี่ เพื่อกัน double-load. ไฟล์นี้เหลือไว้เป็น marker เจตนา.
  */

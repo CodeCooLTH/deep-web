@@ -17,7 +17,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import Icon from '@/components/wrappers/Icon'
 import type { BadgeProgress } from '@/types/badge'
 import type { BadgeRarity, RarityTier, BadgePaceEstimate } from '@/services/badge.service'

@@ -23,7 +23,7 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import Divider from '@mui/material/Divider'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import PublicProfileFooter from '@/views/pages/user-profile/v2/PublicProfileFooter'
 import { getTierColor, getTierLabel } from '@/lib/trust-tier'

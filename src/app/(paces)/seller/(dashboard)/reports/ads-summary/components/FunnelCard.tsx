@@ -1,5 +1,7 @@
 'use client'
 
+import { FONT_STACK } from '@/lib/fonts'
+
 /**
  * FunnelCard — เส้นทางลูกค้า 5 ขั้น แสดงผล → คลิก → แชท (Meta) → แชทเข้าร้าน → คำสั่งซื้อ (00094 FR-006)
  *
@@ -50,7 +52,7 @@ export default function FunnelCard({ report, rangeQuery }: { report: AdSummaryRe
     const sub = getColor('default-600')
     const rich = (c: string, bg: string) => ({ fontSize: 11, fontWeight: 600, color: c, backgroundColor: bg, padding: [2, 6], borderRadius: 4 })
     return {
-      textStyle: { fontFamily: 'Anuphan, sans-serif' },
+      textStyle: { fontFamily: FONT_STACK },
       tooltip: {
         trigger: 'item',
         backgroundColor: getColor('card'),

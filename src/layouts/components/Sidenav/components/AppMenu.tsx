@@ -1,3 +1,5 @@
+'use client'
+
 import Icon from '@/components/wrappers/Icon'
 import { menuItems as defaultMenuItems } from '@/layouts/components/data'
 import type { MenuItemType } from '@/types'
@@ -6,7 +8,9 @@ import { scrollToElement } from '@/utils/layout'
 import { computeMenuScrollTarget } from '@/lib/menu-scroll'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useT } from '@/i18n/LocaleProvider'
 
 /**
  * URL ของเมนูที่ "ตรงกับ path ปัจจุบันมากที่สุด" — มีตัวเดียวเสมอ
@@ -112,7 +116,121 @@ const MenuItem = ({ item, level = 0 }: { item: MenuItemType; level?: number }) =
   )
 }
 
-const AppMenu = ({ items = defaultMenuItems }: { items?: MenuItemType[] }) => {
+/**
+ * แผงรายการย่อยที่เด้งออกด้านขวาของแถบเมนู (เมนูแบบกลุ่มของ seller — ตามเมนู GoChat, user 2026-12-04)
+ * Base: gochat-v3 `src/components/nav-rail-v3.tsx` → Flyout (portal + วางตำแหน่งจากขอบขวาของแถบ)
+ * portal ไป body เพราะแถบเมนูอยู่ใน SimpleBar ที่ overflow ตัด popover (docs/conventions/scroll-container-clips-popovers.md)
+ */
+const MenuFlyout = ({ group, parent, onClose }: { group: MenuItemType; parent: HTMLElement; onClose: () => void }) => {
+  const ref = useRef<HTMLDivElement>(null)
+  const bestMatch = useContext(BestMatchContext)
+  const [pos, setPos] = useState<{ left: number; top: number; maxHeight: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const r = parent.getBoundingClientRect()
+    const rail = parent.closest('aside')?.getBoundingClientRect()
+    const maxHeight = window.innerHeight - 16
+    const h = Math.min(el.scrollHeight, maxHeight)
+    // จอแคบ (เมนู offcanvas บนมือถือ) ขวามือไม่มีที่ — ดันกลับเข้าจอ ยอมทับแถบเมนู
+    const left = Math.max(8, Math.min((rail?.right ?? r.right) + 8, window.innerWidth - el.offsetWidth - 8))
+    setPos({ left, top: Math.max(8, Math.min(r.top - 6, window.innerHeight - h - 8)), maxHeight })
+  }, [parent])
+
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      const t = e.target as Node
+      if (!ref.current?.contains(t) && !parent.contains(t)) onClose()
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      parent.focus()
+      onClose()
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [onClose, parent])
+
+  return createPortal(
+    <div ref={ref} role="group" aria-label={group.label} className="menu-flyout" style={pos ?? { visibility: 'hidden' }}>
+      {(group.children ?? []).filter((c) => c.url).map((c) => (
+        <Link key={c.slug} href={c.url!} onClick={onClose} className={cn('dropdown-item', c.url === bestMatch && 'active', c.isDisabled && 'disabled')} aria-current={c.url === bestMatch ? 'page' : undefined}>
+          {c.icon && (
+            <span className="menu-flyout-icon">
+              <Icon icon={c.icon} />
+            </span>
+          )}
+          <span className="min-w-0 grow truncate">{c.label}</span>
+          {c.badge && <span className={cn('badge text-white', c.badge.className)}>{c.badge.text}</span>}
+        </Link>
+      ))}
+    </div>,
+    document.body,
+  )
+}
+
+/** แถวกลุ่ม: ไอคอน + ชื่อกลุ่ม + ลูกศรขวา — กดแล้วเปิดแผงรายการย่อย */
+const MenuGroupRow = ({ group, open, onOpen, onClose }: { group: MenuItemType; open: boolean; onOpen: (el: HTMLElement) => void; onClose: () => void }) => {
+  const bestMatch = useContext(BestMatchContext)
+  const isActive = !!bestMatch && collectUrls(group.children ?? []).includes(bestMatch)
+  return (
+    <li className={cn('menu-item', isActive && 'active')}>
+      <button type="button" className={cn('menu-link menu-group-toggle w-full text-start', isActive && 'active', open && 'is-open')} aria-expanded={open} aria-haspopup="true" onClick={(e) => (open ? onClose() : onOpen(e.currentTarget))}>
+        {group.icon && (
+          <span className="menu-icon">
+            <Icon icon={group.icon} />
+          </span>
+        )}
+        <span className="menu-text">{group.label}</span>
+        <Icon icon="chevron-right" className="menu-group-chev" aria-hidden="true" />
+      </button>
+    </li>
+  )
+}
+
+/** เมนูแบบกลุ่ม + ช่องค้นหาเมนู — กลุ่มที่เหลือรายการเดียวแสดงเป็นลิงก์ตรง */
+const GroupedMenu = ({ items }: { items: MenuItemType[] }) => {
+  const t = useT()
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState<{ slug: string; el: HTMLElement } | null>(null)
+  const close = useCallback(() => setOpen(null), [])
+
+  const query = q.trim().toLowerCase()
+  const hits = query
+    ? items.flatMap((g) => (g.children ?? [g]).filter((c) => c.url && (c.label.toLowerCase().includes(query) || g.label.toLowerCase().includes(query))))
+    : []
+  const openGroup = open && items.find((g) => g.slug === open.slug)
+
+  return (
+    <>
+      <div className="menu-search px-2.5 pt-2 pb-1">
+        <div className="input-icon-group">
+          <Icon icon="search" className="input-icon text-default-400 text-base" />
+          <input type="search" className="form-input form-input-sm w-full" placeholder={t.menu.searchPlaceholder} aria-label={t.menu.searchPlaceholder} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setQ('')} />
+        </div>
+      </div>
+      <ul className="side-nav side-nav-grouped px-2.5 pb-16.5">
+        {query ? (
+          hits.length ? hits.map((c) => <MenuItem key={c.slug} item={c} />) : <li className="text-default-400 px-3 py-2 text-sm">{t.menu.searchEmpty}</li>
+        ) : (
+          items.map((g) => {
+            const kids = g.children ?? [g]
+            if (kids.length === 1 && !kids[0].children) return <MenuItem key={g.slug} item={kids[0]} />
+            return <MenuGroupRow key={g.slug} group={g} open={open?.slug === g.slug} onOpen={(el) => setOpen({ slug: g.slug, el })} onClose={close} />
+          })
+        )}
+      </ul>
+      {openGroup && open && <MenuFlyout group={openGroup} parent={open.el} onClose={close} />}
+    </>
+  )
+}
+
+const AppMenu = ({ items = defaultMenuItems, grouped = false }: { items?: MenuItemType[]; grouped?: boolean }) => {
   const [openMenuKey, setOpenMenuKey] = useState<string | null>(null)
   const pathname = usePathname()
 
@@ -154,6 +272,7 @@ const AppMenu = ({ items = defaultMenuItems }: { items?: MenuItemType[] }) => {
 
   return (
     <BestMatchContext.Provider value={bestMatch}>
+    {grouped ? <GroupedMenu items={items} /> : (
     <ul className="side-nav hs-accordion-group px-2.5 pb-16.5">
       {items.map((item, idx) => (
         <Fragment key={idx}>
@@ -169,6 +288,7 @@ const AppMenu = ({ items = defaultMenuItems }: { items?: MenuItemType[] }) => {
         </Fragment>
       ))}
     </ul>
+    )}
     </BestMatchContext.Provider>
   )
 }

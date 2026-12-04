@@ -35,6 +35,8 @@ type VerticalLayoutProps = {
   sidenavFooterSlot?: ReactNode
   /** เนื้อหาเหนือเมนูใน sidebar (เช่น การ์ดแพ็กเกจร้านค้าของ seller) — admin ไม่ส่ง → ไม่กระทบ */
   sidenavHeaderSlot?: ReactNode
+  /** เมนูแบบกลุ่ม (seller) — admin ไม่ส่ง → ไม่กระทบ */
+  groupedMenu?: boolean
 }
 
 const VerticalLayout = ({
@@ -45,6 +47,7 @@ const VerticalLayout = ({
   bottomNavSlot,
   sidenavFooterSlot,
   sidenavHeaderSlot,
+  groupedMenu,
 }: VerticalLayoutProps) => {
   // รวม class: "wrapper" เสมอ + shellClassName ถ้าส่งมา (admin ไม่ส่ง → ไม่เพิ่ม)
   const wrapperClass = shellClassName ? `wrapper ${shellClassName}` : 'wrapper'
@@ -54,7 +57,7 @@ const VerticalLayout = ({
       <TopBar />
       {/* topbarSlot: ครอบ lg:hidden เพื่อให้โผล่เฉพาะ <lg; ≥lg ซ่อน → ไม่ regress desktop */}
       {topbarSlot && <div className="lg:hidden">{topbarSlot}</div>}
-      <Sidenav items={menuItems} footerSlot={sidenavFooterSlot} headerSlot={sidenavHeaderSlot} />
+      <Sidenav items={menuItems} footerSlot={sidenavFooterSlot} headerSlot={sidenavHeaderSlot} groupedMenu={groupedMenu} />
       <div className="page-content">
         <main>
           <div className="container-fluid">{children}</div>

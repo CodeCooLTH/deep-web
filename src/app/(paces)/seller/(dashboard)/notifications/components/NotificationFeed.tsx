@@ -25,7 +25,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import type { ActivityItem } from '@/services/activity.service'
 import type { SellerFeedItem } from '@/services/seller-notification-feed.service'
 import { shopNotificationStyle } from '@/lib/shop-notification'

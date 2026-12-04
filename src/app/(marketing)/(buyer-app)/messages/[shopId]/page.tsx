@@ -17,7 +17,7 @@ import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { prisma } from '@/lib/prisma'
 import CustomAvatar from '@core/components/mui/Avatar'

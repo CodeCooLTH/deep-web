@@ -16,7 +16,7 @@
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { LinkButton } from '@/app/(marketing)/_components/mui-link'
 import { formatDateTimeTH } from '@/lib/format-date'

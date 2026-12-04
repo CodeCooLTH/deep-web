@@ -17,7 +17,7 @@
  */
 
 import { useState } from 'react'
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import { badgeIconName } from '@/lib/badge-icons'
 
 type Props = {

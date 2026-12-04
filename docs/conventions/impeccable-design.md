@@ -24,7 +24,7 @@ fintech ที่เข้าถึงง่าย — เคาน์เตอ�
   🛑 บรรทัดนี้เคยเขียนว่า "นุ่ม (`rounded-lg`/`rounded-xl`/`rounded-2xl`)" ซึ่งเปิดช่องให้เลือกเอง 3 ค่า
   ⇒ การ์ดในระบบเคยมี 6/8/12/16px ปนกันเพราะกฎไม่เคยชี้ตัวเลขเดียว (แก้ 2026-08-30)
 - **Motion:** easing `cubic-bezier(0.25,1,0.5,1)`; `150ms`(hover) / `200ms`(transition ทั่วไป)
-- **ฟอนต์:** Anuphan เท่านั้น (Hard Rule 5)
+- **ฟอนต์:** Sarabun เท่านั้น (Hard Rule 5)
 - **Mobile-first:** tap target ≥44px
 
 ## เป้าที่กดได้ = 44px (The Forty-Four Rule)

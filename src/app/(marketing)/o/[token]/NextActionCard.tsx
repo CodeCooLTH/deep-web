@@ -16,7 +16,7 @@
 import type { ParcelCloseOutcome } from '@/lib/parcel-close'
 import Box from '@mui/material/Box'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { LinkButton } from '@/app/(marketing)/_components/mui-link'
 import { planNextActionCards, resolveTransferAmount, type BuyerNextAction, type NextActionCardKind } from '@/lib/buyer-next-action'

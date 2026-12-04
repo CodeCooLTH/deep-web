@@ -891,6 +891,18 @@ insertVarAria: 'Insert variable {name}',
     settingsSalesFollowBot: 'Sales follow-up bot',
     badgeLocked: 'Locked',
     badgeChoosePlan: 'Choose a plan',
+    groups: {
+      'seller-chat': 'Chat',
+      'seller-analytics': 'Analytics',
+      'seller-ads': 'Ads',
+      'seller-manage': 'Sales',
+      'seller-bots': 'Automation',
+      'seller-shops': 'Shop',
+      'seller-connect': 'Connections',
+      'seller-setting': 'Settings',
+    },
+    searchPlaceholder: 'Search menu',
+    searchEmpty: 'No menu found',
   },
 
   vocab: {

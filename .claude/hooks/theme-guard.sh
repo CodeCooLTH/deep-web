@@ -7,7 +7,8 @@
 # Write/Edit แล้ว block ถ้าเจอ violation — AI โกหกไม่ได้เพราะไม่ใช่คนเช็ค.
 #
 # ครอบ Hard Rule 7 (Paces arbitrary value) / 9 (react-toastify) / 10 (chart lib)
-# / 12 (emoji) + ธีมผิด subdomain (Vuexy/MUI bleed เข้า Paces).
+# / 12 (emoji) + ธีมผิด subdomain (Vuexy/MUI bleed เข้า Paces)
+# + ไอคอนต้องผ่าน wrapper (Solar) / HR5 ห้ามพิมพ์ชื่อฟอนต์ตรง (2026-12-04).
 #
 # carve-out: บรรทัดที่มี comment (`//` หรือ `/*`) = ผ่าน — ตรงกติกา HR7
 # "เว้นจำเป็นจริง (raised-FAB/safe-area) เขียน comment กำกับ".
@@ -114,6 +115,29 @@ if [ "$is_marketing" = true ]; then
   [ -n "$m" ] && add "[THEME] Paces (Preline) primitive bleed เข้า buyer/Vuexy — ใช้ MUI + react-toastify ฝั่ง (marketing):
 $m"
 fi
+
+# ---------------------------------------------------------------------------
+# ทุก surface — ไอคอน Solar + ฟอนต์ Sarabun (user 2026-12-04 · solar-icons.md / sarabun-font.md)
+# ---------------------------------------------------------------------------
+# import `Icon` ของ iconify ตรง ๆ ข้ามตาราง tabler→Solar ⇒ ไอคอนหลุดเป็น tabler เงียบ ๆ
+# (ยกเว้นตัว wrapper เอง และ `Icon as BxIcon` สำหรับโลโก้ชุด bx/bxl)
+case "$file" in
+  */src/components/wrappers/Icon.tsx) : ;;
+  */src/*)
+    m=$(scan "^import \{ *Icon( as [A-Za-z]+)? *\} from ['\"]@iconify/react['\"]" | grep -v "as BxIcon" || true)
+    [ -n "$m" ] && add "[ICON] import @iconify/react ตรง — ใช้ \`import Icon from '@/components/wrappers/Icon'\` (หรือ \`{ RawIcon }\`) ให้ไอคอนแสดงเป็น Solar Linear (docs/conventions/solar-icons.md):
+$m"
+    ;;
+esac
+# ชื่อฟอนต์พิมพ์ตรง = หลุดจาก next/font (ไม่ได้ไฟล์ในเครื่อง/ชื่อครอบครัวที่ hash แล้ว) — ใช้ FONT_STACK หรือ var(--font-latin)
+case "$file" in
+  */src/lib/fonts.ts) : ;;
+  */src/*)
+    m=$(scan "['\"]?(Anuphan|Sarabun)['\"]?[^/]*(,|;|$)" | grep -iE "font|family" | grep -vE "^[0-9]+:\s*(//|\*|/\*)" || true)
+    [ -n "$m" ] && add "[HR5] พิมพ์ชื่อฟอนต์ตรง — ใช้ FONT_STACK จาก @/lib/fonts (JS) หรือ var(--font-latin), var(--font-thai) (CSS) (docs/conventions/sarabun-font.md):
+$m"
+    ;;
+esac
 
 # ---------------------------------------------------------------------------
 # Marketing — รัศมีตามบทบาท (DESIGN.md §Shapes · The Container-Is-12 Rule)
@@ -321,7 +345,7 @@ if [ "$SKIP_HR12" -eq 0 ] && command -v perl >/dev/null 2>&1; then
     $c =~ s{//.*$}{};                               # คอมเมนต์ท้ายบรรทัด
     print "$.:$_" if $c =~ /[\x{1F000}-\x{1FAFF}\x{1F1E6}-\x{1F1FF}\x{FE0F}]|[\x{2705}\x{274C}\x{2B50}\x{26A1}\x{2764}\x{2B55}\x{2757}\x{2753}\x{2728}\x{1F004}]/;
   ' "$file" 2>/dev/null || true)
-  [ -n "$m" ] && add "[HR12] emoji ใน UI — ใช้ icon จริง (@iconify/react tabler names) แทน. จุดที่ควรมี icon แต่ไม่รู้ตัวไหน = ถาม user ก่อน:
+  [ -n "$m" ] && add "[HR12] emoji ใน UI — ใช้ icon จริง (ชื่อ tabler ผ่าน wrapper Icon → แสดงเป็น Solar Linear · docs/conventions/solar-icons.md) แทน. จุดที่ควรมี icon แต่ไม่รู้ตัวไหน = ถาม user ก่อน:
 $m"
 fi
 

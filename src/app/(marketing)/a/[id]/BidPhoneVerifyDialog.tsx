@@ -27,7 +27,7 @@ import DialogActions from '@mui/material/DialogActions'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import CustomTextField from '@core/components/mui/TextField'
 import OtpSlots from '@/app/(marketing)/_components/OtpSlots'

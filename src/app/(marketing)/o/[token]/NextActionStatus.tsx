@@ -13,7 +13,7 @@
 
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { LinkButton } from '@/app/(marketing)/_components/mui-link'
 import { buildStatusBoxView, type BuyerNextAction } from '@/lib/buyer-next-action'

@@ -19,7 +19,7 @@ import { useState } from 'react'
 
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import ProfileLightbox from './ProfileLightbox'
 import { InspectionCheckRow } from './InspectionChecklist'

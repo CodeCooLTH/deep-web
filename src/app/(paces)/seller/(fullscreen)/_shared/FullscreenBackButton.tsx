@@ -15,7 +15,7 @@
  */
 'use client'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useRouter } from 'next/navigation'
 
 import { resolveBackNavigation } from '@/lib/back-navigation'

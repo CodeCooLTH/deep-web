@@ -18,7 +18,8 @@
 | Auth | NextAuth v4 (Facebook OAuth + Phone OTP) |
 | SMS/OTP | apitel (phone OTP + paid SMS order link) |
 | Validation | Valibot (API) · Yup (form) |
-| Font | Anuphan (ทุก surface) |
+| Font | Sarabun (ทุก surface · `src/lib/fonts.ts`) |
+| Icons | Solar Linear (เขียนชื่อ tabler → `src/lib/icon-map.ts`) |
 | Test | Vitest |
 
 ดูรายละเอียดเต็ม: [`docs/SRS.md` §5 Tech Stack](docs/SRS.md)

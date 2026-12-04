@@ -4,7 +4,7 @@
 // ใช้ .btn soft/light pattern จาก Paces — bg-primary/15 (selected) / bg-light (unselected)
 // ห้าม arbitrary value: ไม่มี text-[Npx], hex, bg-[rgba()] ใด ๆ
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { SALES_CHANNEL_KEYS, SALES_CHANNEL_LABELS } from '@/lib/validations'
 
 // icon แต่ละ channel — tabler + simple-icons ตาม spec

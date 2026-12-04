@@ -18,7 +18,7 @@
 import { pacesToast } from '@/lib/paces-toast'
 import { cn } from '@/utils/helpers'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import * as Yup from 'yup'

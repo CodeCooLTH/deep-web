@@ -22,7 +22,7 @@
  */
 
 import Link from 'next/link'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { shouldShowMoneyStatus } from '@/lib/app-shell-server'
 import ShopLinkButtons from './ShopLinkButtons'
 import AccountSwitcherLauncher from './AccountSwitcherLauncher'

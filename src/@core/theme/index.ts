@@ -1,5 +1,4 @@
-// Next Imports
-import { Anuphan } from 'next/font/google'
+import { FONT_STACK } from '@/lib/fonts'
 
 // MUI Imports
 import type { Theme } from '@mui/material/styles'
@@ -16,7 +15,6 @@ import shadows from './shadows'
 import customShadows from './customShadows'
 import typography from './typography'
 
-const anuphan = Anuphan({ subsets: ['thai', 'latin'], weight: ['100', '200', '300', '400', '500', '600', '700'] })
 
 const theme = (settings: Settings, mode: SystemMode, direction: Theme['direction']): Theme => {
   return {
@@ -35,7 +33,7 @@ const theme = (settings: Settings, mode: SystemMode, direction: Theme['direction
       }
     },
     shadows: shadows(mode),
-    typography: typography(anuphan.style.fontFamily),
+    typography: typography(FONT_STACK),
     customShadows: customShadows(mode),
     mainColorChannels: {
       light: '47 43 61',

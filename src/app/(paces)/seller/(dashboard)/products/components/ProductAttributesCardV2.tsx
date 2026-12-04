@@ -13,7 +13,7 @@
  *   แต่ละหัวข้อเป็น row card (border + rounded + padding) — key locked สำหรับ preset,
  *   editable input สำหรับ custom key
  */
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { pacesToast } from '@/lib/paces-toast'
 import { splitAttributeValues } from '@/lib/product-attributes'

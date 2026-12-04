@@ -3,13 +3,12 @@
 // ตัวรองรับสุดท้ายเมื่อ root layout เอง (เช่น (paces)/layout.tsx) พัง — แทนที่ทั้ง <html>
 // จึงไม่มี CSS/ฟอนต์/i18n ของแอปให้ใช้ ต้องเขียน style ในตัวและเป็นภาษาไทยตายตัว
 // (หน้าปกติไปใช้ src/app/(paces)/error.tsx ซึ่งมีธีมครบ)
-import { Anuphan } from 'next/font/google'
 import { useEffect } from 'react'
 
 import { reportClientError } from '@/lib/report-client-error'
+// โหลด Sarabun เองได้ (next/font ไม่ต้องพึ่ง layout ที่พังไปแล้ว)
+import { FONT_STACK, fontVariables } from '@/lib/fonts'
 
-// โหลด Anuphan เองได้ (HR5) — next/font ไม่ต้องพึ่ง layout ที่พังไปแล้ว
-const anuphan = Anuphan({ subsets: ['thai', 'latin'], weight: ['400', '600'], display: 'swap' })
 
 const btn = { padding: '10px 18px', borderRadius: 8, fontSize: 15, cursor: 'pointer' } as const
 
@@ -19,8 +18,8 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
   }, [error])
 
   return (
-    <html lang="th">
-      <body className={anuphan.className} style={{ margin: 0, background: '#f5f6f8', color: '#333' }}>
+    <html lang="th" className={fontVariables}>
+      <body style={{ fontFamily: FONT_STACK, margin: 0, background: '#f5f6f8', color: '#333' }}>
         <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 420, textAlign: 'center' }}>
             <div role="alert">

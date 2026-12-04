@@ -20,7 +20,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import Swal from 'sweetalert2'
 import { pacesToast } from '@/lib/paces-toast'
 import { useT } from '@/i18n/LocaleProvider'

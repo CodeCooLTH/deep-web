@@ -27,7 +27,7 @@ import { useRouter } from 'next/navigation'
 import { Controller, useForm } from 'react-hook-form'
 import { pacesToast } from '@/lib/paces-toast'
 import * as Yup from 'yup'
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import Icon from '@/components/wrappers/Icon'
 import { cn } from '@/utils/helpers'
 

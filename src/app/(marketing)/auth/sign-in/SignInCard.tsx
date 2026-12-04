@@ -15,7 +15,7 @@ import Typography from '@mui/material/Typography'
 
 // Third-party Imports
 import { yupResolver } from '@hookform/resolvers/yup'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { goAfterLogin } from '@/lib/go-after-login'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'

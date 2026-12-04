@@ -19,7 +19,7 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { LinkButton } from '@/app/(marketing)/_components/mui-link'
 import { buildTransferView, TRANSFER_NO_ACCOUNT_BODY, TRANSFER_NO_ACCOUNT_TITLE } from '@/lib/buyer-next-action'

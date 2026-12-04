@@ -36,7 +36,7 @@ import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import logoDeepMark from '@/assets/images/logo-deep-mark.png'
 import themeConfig from '@configs/themeConfig'

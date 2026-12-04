@@ -30,41 +30,41 @@ colors:
   paces-danger-ink: "#7f1d1d"
 typography:
   display:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "2.875rem"
     fontWeight: 500
     lineHeight: 1.478
     letterSpacing: "normal"
   headline:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 500
     lineHeight: 1.5
   title:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 500
     lineHeight: 1.556
   body:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.467
   label:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.385
     letterSpacing: "0.4px"
   metric:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "32px"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "-0.01em"
     fontFeature: "tnum"
   dense-overlay:
-    fontFamily: "Anuphan, 'Noto Sans Thai', system-ui, sans-serif"
+    fontFamily: "Sarabun, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 600
     lineHeight: 1.4
@@ -138,11 +138,11 @@ components:
 
 Deep รู้สึกเหมือนเคาน์เตอร์ร้านที่ไฟสว่าง สะอาด และเป็นมิตร ที่ทุกอย่างถูกตรวจสอบกันอย่างเปิดเผยตรงหน้า ก่อนเงินจะเปลี่ยนมือ. ความน่าเชื่อถือไม่ได้มาจากการป่าวประกาศ แต่มาจากสัญญาณจริงที่ยืนยันได้ — verified chip, ประวัติออเดอร์, completion rate, รีวิวจริง. โทนคือ fintech ที่เข้าถึงง่าย: มั่นใจแต่ไม่ข่มขู่, โมเดิร์นแต่ไม่เย็นชา.
 
-ระบบวางอยู่บนพื้นเย็นนวล (Cool Mist `#F8F7FA`) กับการ์ดสีขาว ขอบโค้งนุ่ม (6–8px) และเงาฟุ้งบางๆ ที่ผสมหมึกสีพลัม. ม่วงมั่นใจ (`#7367F0`) เป็นเสียงหลักของปุ่ม/ลิงก์/โฟกัส ส่วนเขียว Verified (`#28C76F`) เป็นสีที่มีความหมายเชิงแบรนด์มากที่สุด — มันคือสีของ "เชื่อได้". ตัวอักษร Anuphan ตัวเดียวแบกทุกบทบาทตั้งแต่ heading ถึง label โดยเล่นน้ำหนัก 400/500 เป็นหลัก.
+ระบบวางอยู่บนพื้นเย็นนวล (Cool Mist `#F8F7FA`) กับการ์ดสีขาว ขอบโค้งนุ่ม (6–8px) และเงาฟุ้งบางๆ ที่ผสมหมึกสีพลัม. ม่วงมั่นใจ (`#7367F0`) เป็นเสียงหลักของปุ่ม/ลิงก์/โฟกัส ส่วนเขียว Verified (`#28C76F`) เป็นสีที่มีความหมายเชิงแบรนด์มากที่สุด — มันคือสีของ "เชื่อได้". ตัวอักษร Sarabun ตัวเดียวแบกทุกบทบาทตั้งแต่ heading ถึง label โดยเล่นน้ำหนัก 400/500 เป็นหลัก.
 
 ระบบนี้ **ปฏิเสธ**: ความแข็งทื่อแบบฟอร์มธนาคาร, เทมเพลต AI-SaaS โหลๆ (ไล่สีม่วง, การ์ดตัวเลขใหญ่, กริดไอคอนเหมือนกันเป๊ะ, eyebrow ตัวพิมพ์ใหญ่จิ๋ว, gradient text), และความจัดจ้านแบบ crypto/web3 (นีออนบนดำ, อนิเมชั่นเร่งเร้า). ม่วงคือ "accent ทึบ" ไม่ใช่ "gradient ตกแต่ง".
 
-> **Dual-skin reality.** Deep มีสองสกินในโค้ดเบสเดียว: surface สาธารณะ/ผู้ซื้อ/landing (`(marketing)/**`, Vuexy/MUI) คือ surface แบรนด์ที่ documented ทั้งหมดในไฟล์นี้; surface ปฏิบัติการ seller/admin (`(paces)/**`, Preline) เป็นสกินทำงานหนาแน่นที่ใช้ฟอนต์ Anuphan เหมือนกัน แต่มี neutral surface **และสี primary ของตัวเอง**. เมื่อทำงานฝั่ง seller/admin ให้ override register เป็น `product`.
+> **Dual-skin reality.** Deep มีสองสกินในโค้ดเบสเดียว: surface สาธารณะ/ผู้ซื้อ/landing (`(marketing)/**`, Vuexy/MUI) คือ surface แบรนด์ที่ documented ทั้งหมดในไฟล์นี้; surface ปฏิบัติการ seller/admin (`(paces)/**`, Preline) เป็นสกินทำงานหนาแน่นที่ใช้ฟอนต์ Sarabun เหมือนกัน แต่มี neutral surface **และสี primary ของตัวเอง**. เมื่อทำงานฝั่ง seller/admin ให้ override register เป็น `product`.
 >
 > ⚠️ **สี primary ไม่เหมือนกันสองสกิน.** ม่วง Confident Violet `#7367F0` ที่ documented ในไฟล์นี้คือสีของ **buyer/Vuexy เท่านั้น**. ฝั่ง **seller/admin (Paces) primary = น้ำเงิน `#236dc9`** (`--color-primary` ใน `src/assets/css/config/_root.css`). **ห้าม hardcode `#7367F0` หรือ `rgba(115,103,240,*)` ในหน้า `(paces)/**`** — ใช้ Preline token `bg-primary` / `text-primary` / `bg-primary/10` (อ่าน `var(--color-primary)` → ตามธีม Paces). บทเรียน: command center v6/v7 เคย hardcode ม่วง Vuexy ในหลังบ้าน → user ปฏิเสธ "หลังบ้านต้องเป็น Paces ไม่ใช่ม่วง" (fix commit `2ab35da`).
 >
@@ -153,7 +153,7 @@ Deep รู้สึกเหมือนเคาน์เตอร์ร้า
 - Trust แสดงด้วยสัญญาณจริง ไม่ใช่ badge ตกแต่ง
 - Mobile-first, ภาษาไทยเรียบง่าย, tap target ใหญ่ (≥44px)
 - ม่วงเป็น accent ทึบ ≤ ~10% ของจอ; เขียว Verified สื่อความเชื่อใจ
-- ขอบโค้งนุ่ม, เงาฟุ้งบาง, ฟอนต์เดียว Anuphan ทุก surface
+- ขอบโค้งนุ่ม, เงาฟุ้งบาง, ฟอนต์เดียว Sarabun ทุก surface
 
 ## Colors
 
@@ -201,9 +201,9 @@ Deep รู้สึกเหมือนเคาน์เตอร์ร้า
 
 ## Typography
 
-**Display / Body / Label Font:** Anuphan (fallback `"Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif`)
+**Display / Body / Label Font:** Sarabun (fallback `system-ui, -apple-system, "Segoe UI", sans-serif`)
 
-**Character:** ฟอนต์เดียวแบกทุกบทบาท — Anuphan เป็น humanist sans ที่รองรับไทยเต็มช่วงน้ำหนัก 100–700 อ่านสบายทั้งหัวเรื่องและ body. ลำดับชั้นมาจาก scale + น้ำหนัก (400 body / 500 heading+label) ไม่ใช่จากการสลับ family. Body แสดงผลจริงราว 15px (root bump เพื่อให้ glyph ไทยอ่านง่ายขึ้น).
+**Character:** ฟอนต์เดียวแบกทุกบทบาท — Sarabun เป็น humanist sans ที่น้ำหนัก 400/500/600 อ่านสบายทั้งหัวเรื่องและ body. ลำดับชั้นมาจาก scale + น้ำหนัก (400 body / 500 heading+label) ไม่ใช่จากการสลับ family. Body แสดงผลจริงราว 15px (root bump เพื่อให้ glyph ไทยอ่านง่ายขึ้น).
 
 ### Hierarchy
 - **Display / h1** (500, 2.875rem ≈ 46px, lh 1.48): หัวเรื่องหน้า/hero. ใช้ `text-wrap: balance`.
@@ -239,11 +239,11 @@ ramp ด้านบนเป็น ramp ของ "ข้อความ" — �
 นอกจากสามชุดนี้ ข้อความทุกจุดต้องอยู่บน ramp — เดิมหน้าร้านสาธารณะมี 11 ขนาดในหน้าเดียว (มีแค่ 15 กับ 13 ที่อยู่บน ramp) ค่าอย่าง 14.5 กับ 12.5 ต่างจากเพื่อนบ้านจนตาไม่เห็น แต่ทำให้หน้าไม่มีจังหวะและอ่านออกว่า "ประกอบขึ้นมา" มากกว่า "ออกแบบมา".
 
 ### Named Rules
-**The One Family Rule.** Anuphan เท่านั้นทุก surface ทุก subdomain ทุกสกิน (ยกเว้น monospace ใน code block + icon font). ห้าม hardcode Inter/Public Sans/Poppins/Nunito/Roboto ฯลฯ. ดู `docs/conventions/anuphan-font.md`.
+**The One Family Rule.** Sarabun เท่านั้นทุก surface ทุก subdomain ทุกสกิน (ยกเว้น monospace ใน code block + icon font). ห้าม hardcode Inter/Public Sans/Poppins/Nunito/Roboto ฯลฯ. ดู `docs/conventions/sarabun-font.md`.
 
 **The Sentence-Case Rule.** ปุ่ม/label เป็น sentence case (`textTransform: none`) ไม่ใช่ ALL CAPS. ภาษาไทยไม่มี case อยู่แล้ว — บังคับ uppercase กับข้อความไทยทำให้พังและอ่านยาก.
 
-**The No-Mono-On-Thai Rule.** `font-mono` ฆ่า Anuphan — glyph ไทยตกไป fallback ที่ไม่มีในตระกูล. ใช้ monospace เฉพาะ code block จริงเท่านั้น ห้ามใช้กับ heading/label/ตัวเลขที่มีข้อความไทยปน. ถ้าอยากได้ตัวเลขเรียงคอลัมน์ให้ใช้ `tabular-nums` ไม่ใช่เปลี่ยน family.
+**The No-Mono-On-Thai Rule.** `font-mono` ฆ่า Sarabun — glyph ไทยตกไป fallback ที่ไม่มีในตระกูล. ใช้ monospace เฉพาะ code block จริงเท่านั้น ห้ามใช้กับ heading/label/ตัวเลขที่มีข้อความไทยปน. ถ้าอยากได้ตัวเลขเรียงคอลัมน์ให้ใช้ `tabular-nums` ไม่ใช่เปลี่ยน family.
 
 ## Layout
 
@@ -404,7 +404,7 @@ ramp ด้านบนเป็น ramp ของ "ข้อความ" — �
 ### Do:
 - **Do** ใช้ Confident Violet `#7367F0` เป็นสีทึบสำหรับ action/ลิงก์/โฟกัส ≤ ~10% ของจอ.
 - **Do** สงวน Verified Green `#28C76F` ไว้กับความเชื่อใจที่ยืนยันแล้วเท่านั้น (verified/สำเร็จ/ผ่าน).
-- **Do** ใช้ Anuphan ทุก element ทุก surface; ลำดับชั้นด้วย scale + น้ำหนัก 400/500.
+- **Do** ใช้ Sarabun ทุก element ทุก surface; ลำดับชั้นด้วย scale + น้ำหนัก 400/500.
 - **Do** ใช้ขอบมน 6–8px, เงาฟุ้งผสมหมึกพลัม, พื้น Cool Mist + การ์ด Paper.
 - **Do** ใช้ sentence case กับปุ่ม/label; เขียน label เป็น กริยา+กรรม (เช่น "ยืนยันรับของ" ไม่ใช่ "ตกลง").
 - **Do** ผ่าน WCAG 2.1 AA: body contrast ≥4.5:1, focus state ชัด, tap target ≥44px
@@ -446,7 +446,7 @@ ramp ด้านบนเป็น ramp ของ "ข้อความ" — �
   ต้องเขียนขอบเขตจริงลงในกฎ ไม่ใช่ปล่อยให้กฎอ้างกว้างกว่าที่บังคับได้
   บังคับด้วย `theme-guard.sh` (`[TAP]`) + `buyer-card-radius.test.ts`, รองรับ `prefers-reduced-motion`, ค่า default ขนาด/spacing ใหญ่หน่อยเพื่อกลุ่ม digital-literacy ต่ำ/ผู้สูงวัย.
 - **Do** เช็กว่าอยู่สกินไหนก่อนเขียน responsive class — `md:` คนละเลขสองฝั่ง (ดู Layout).
-- **Do** ใช้ icon จริงจาก `@iconify/react` (ชื่อ tabler) ทุกจุดที่อยากได้สัญลักษณ์.
+- **Do** ใช้ icon จริงทุกจุดที่อยากได้สัญลักษณ์ — ชุด **Solar Linear** (เขียนชื่อ tabler ผ่าน wrapper `Icon` · `docs/conventions/solar-icons.md`).
 
 ### Don't:
 - **Don't** ทำหน้าตาแบบ **เทมเพลต AI-SaaS โหลๆ**: ไล่สีม่วง gradient ตกแต่ง, การ์ดตัวเลขใหญ่ (hero-metric template), กริดไอคอน+หัว+ข้อความเหมือนกันเป๊ะซ้ำๆ, eyebrow ตัวพิมพ์ใหญ่จิ๋วเหนือทุก section, gradient text.
@@ -455,7 +455,7 @@ ramp ด้านบนเป็น ramp ของ "ข้อความ" — �
 - **Don't** ใช้ `border-left`/`border-right` >1px เป็นแถบสีตกแต่งบนการ์ด/alert/list.
   - **ข้อยกเว้นที่ยอมรับ (accepted exception):** `border-s-3 border-{semantic}` (accent card แถบสีฝั่งซ้าย) **ยกเว้นให้เฉพาะ `(paces)/**` (seller/admin)** — ไม่ถือเป็น finding. เหตุผล: เป็น pattern ที่ขึ้นทะเบียนไว้แล้วใน `docs/system/ui-guideline/paces-component-reference.md` §7 และถูกใช้แพร่หลายทั่วหลังบ้านแล้ว การรื้อออกตอนนี้จะทำลาย consistency มากกว่าจะได้. **buyer/Vuexy `(marketing)/**` ยังห้ามตามเดิม** (ไม่มีข้อยกเว้น). ที่มาการตัดสิน: Impeccable audit 2026-07-22, user decision.
 - **Don't** ใช้เขียวกับสถานะที่ยังไม่ยืนยัน — สัญญาณ trust จะเฟ้อ.
-- **Don't** ซ้อนการ์ดในการ์ด, ใช้ดำ `#000`, หรือ hardcode ฟอนต์อื่นนอกจาก Anuphan.
+- **Don't** ซ้อนการ์ดในการ์ด, ใช้ดำ `#000`, หรือ hardcode ฟอนต์อื่นนอกจาก Sarabun.
 - **Don't** ใช้ ALL CAPS กับข้อความไทย หรือ placeholder เทาจางที่ตก contrast.
 - **Don't** ใส่ choreography page-load ในฝั่ง product (seller/admin) — โหลดเข้างานทันที.
 - **Don't** ใช้ emoji เป็น icon ที่ไหนก็ตามใน UI — รวมตัวที่ "ดูเหมือน icon" (👑🔥⭐💬📦✅). จุดที่ควรมี icon แต่สเปกไม่ระบุตัว ให้ถามก่อน ห้ามเดา.

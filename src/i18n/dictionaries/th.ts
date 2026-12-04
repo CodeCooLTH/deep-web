@@ -191,6 +191,19 @@ export const th = {
     settingsSalesFollowBot: 'บอทติดตามยอดขาย',
     badgeLocked: 'ถูกล็อก',
     badgeChoosePlan: 'เลือกแพ็กเกจ',
+    // ชื่อกลุ่มเมนูแบบ GoChat (2026-12-04) — คีย์ = slug กลุ่มใน seller-menu.ts
+    groups: {
+      'seller-chat': 'แชท',
+      'seller-analytics': 'สถิติ',
+      'seller-ads': 'โฆษณา',
+      'seller-manage': 'การขาย',
+      'seller-bots': 'บอทอัตโนมัติ',
+      'seller-shops': 'ร้านค้า',
+      'seller-connect': 'การเชื่อมต่อ',
+      'seller-setting': 'ตั้งค่า',
+    },
+    searchPlaceholder: 'ค้นหาเมนู',
+    searchEmpty: 'ไม่พบเมนู',
   },
 
   /**

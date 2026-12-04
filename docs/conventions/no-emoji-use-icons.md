@@ -15,9 +15,8 @@
 
 ## ใช้ icon อะไร / ยังไง
 
-- **buyer / (marketing)** = Vuexy → `@iconify/react` (tabler เป็น default) ผ่าน pattern ของ theme
-- **seller / admin / (paces)** = Paces → wrapper `@/components/wrappers/Icon` (bare name = `tabler:*`; namespaced เช่น `solar:*` ส่งตรง) — ดู Hard Rule 1/8
-- ต้องคุมสีผ่าน token/`currentColor` ไม่ hardcode (ดู Hard Rule 7 / anuphan-font)
+- **ทุก surface** = ไอคอน **Solar Linear** (user 2026-12-04) — เขียนชื่อ tabler ผ่าน wrapper `@/components/wrappers/Icon` (หรือ `RawIcon`) แล้ว `src/lib/icon-map.ts` แปลงให้ · คลาส `tabler-*` ของ Vuexy ถูกทับด้วย `solar-overrides.css` — กฎเต็ม `docs/conventions/solar-icons.md`
+- ต้องคุมสีผ่าน token/`currentColor` ไม่ hardcode (ดู Hard Rule 7)
 
 ## Reviewer gate
 

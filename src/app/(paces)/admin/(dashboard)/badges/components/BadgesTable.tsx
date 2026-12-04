@@ -16,7 +16,7 @@ import DataTable from '@/components/table/DataTable'
 import TablePagination from '@/components/table/TablePagination'
 import Select from '@/components/wrappers/Select'
 import Icon from '@/components/wrappers/Icon'
-import { Icon as IconifyIcon } from '@iconify/react'
+import { RawIcon as IconifyIcon } from '@/components/wrappers/Icon'
 import {
   createColumnHelper,
   getCoreRowModel,

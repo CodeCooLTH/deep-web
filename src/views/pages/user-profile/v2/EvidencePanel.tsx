@@ -27,7 +27,7 @@
  */
 import Typography from '@mui/material/Typography'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import BadgeShowcase, { type HeroBadge } from './BadgeShowcase'
 

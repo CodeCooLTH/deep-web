@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { pacesToast } from '@/lib/paces-toast'

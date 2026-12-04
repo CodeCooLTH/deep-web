@@ -16,7 +16,7 @@
 
 'use client'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import Link from 'next/link'
 import { formatDateTH, formatDayMonthTimeTH, formatRelativeDayTime } from '@/lib/format-date'
 import { APPOINTMENT_STAGE_META } from '@/lib/appointment-stage'

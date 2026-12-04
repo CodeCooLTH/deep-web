@@ -1,4 +1,4 @@
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 type BadgeColor = 'primary' | 'success' | 'warning' | 'info' | 'danger' | 'secondary'
 

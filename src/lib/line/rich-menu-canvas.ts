@@ -1,7 +1,7 @@
 /**
  * rich-menu-canvas — เรนเดอร์ภาพเมนูลัดในเบราว์เซอร์ของผู้ขาย (feature 00045, client-only)
  *
- * ทำไมต้องเรนเดอร์ฝั่ง client: server ไม่มีฟอนต์ Anuphan ติดตั้ง และการเพิ่ม headless renderer
+ * ทำไมต้องเรนเดอร์ฝั่ง client: server ไม่มีฟอนต์ Sarabun ติดตั้ง และการเพิ่ม headless renderer
  * บน Vercel function เป็นงานคนละขนาด (เหตุผลเดียวกับที่ preview วิดีโอที่ต้อง ffmpeg ยังไม่ทำ)
  * เบราว์เซอร์ของผู้ขายมีฟอนต์โหลดอยู่แล้วจากตัวหน้าเว็บเอง — TD-RM-1
  *
@@ -12,6 +12,7 @@
  * 🛑 ไม่มีไอคอนในรอบนี้ (user เคาะ 2026-08-11): โปรเจกต์ยังไม่เคยวาด SVG ลง canvas การดึง path
  * ของ tabler มาวาดเองเพิ่มจุดล้มเหลวใหม่บนเส้นทางที่มี font timing เป็นความเสี่ยงอยู่แล้ว
  */
+import { FONT_STACK } from '@/lib/fonts'
 
 import {
   RICH_MENU_CANVAS_HEIGHT,
@@ -46,7 +47,8 @@ const COLOR = {
   ink: '#2F2B3D',
 } as const
 
-const FONT_FAMILY = '"Anuphan", system-ui, -apple-system, "Segoe UI", sans-serif'
+// canvas อ่าน CSS variable ไม่ได้ — ใช้ชื่อครอบครัวจริงที่ next/font สร้าง
+const FONT_FAMILY = FONT_STACK
 
 /** ขนาดตัวอักษรเริ่มต้นเทียบกับความสูงช่อง — ย่อลงเองถ้าคำยาวเกิน */
 const FONT_RATIO = 0.16

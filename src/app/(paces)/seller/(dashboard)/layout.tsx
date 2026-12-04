@@ -187,6 +187,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <CanTopUpProvider canTopUp={isShopOwnerRole(active.role, active.roles)}>
     <VerticalLayout
       menuItems={menuItems}
+      groupedMenu
       shellClassName="seller-mobile-shell"
       topbarSlot={
         <SellerMobileHeader

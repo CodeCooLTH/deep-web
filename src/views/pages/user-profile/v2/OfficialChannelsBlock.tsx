@@ -45,7 +45,7 @@
 import Typography from '@mui/material/Typography'
 
 import CustomAvatar from '@core/components/mui/Avatar'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import type { OfficialChannel } from './OfficialChannels'
 import {

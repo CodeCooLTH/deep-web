@@ -25,7 +25,7 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 import NextLink from 'next/link'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { buildShopSummaryLine, SHOP_RATING_UNIT } from '@/lib/buyer-order-summary'
 import { resolveVerifyLevelImage } from '@/lib/verify-badge'

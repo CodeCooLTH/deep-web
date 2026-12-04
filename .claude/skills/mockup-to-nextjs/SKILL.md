@@ -32,7 +32,7 @@ description: Use เมื่อ user ส่ง HTML/CSS mockup (ไฟล์ .h
 - ตรง token พอดี → ใช้ token
 - **ไม่มี token ตรง / map แล้วจะเพี้ยนตาสังเกตได้** → เข้า **FLAG list** พร้อม delta (mockup `#FF5733` ≠ token ใด, ใกล้สุด = `warning`)
 
-Font ต้องเป็น **Anuphan** เท่านั้น (Hard Rule 5) — mockup ระบุ font อื่นก็ยังใช้ Anuphan (จดใน FLAG ถ้า mockup ตั้งใจใช้ font อื่นจริง).
+Font ต้องเป็น **Sarabun** เท่านั้น (Hard Rule 5) — mockup ระบุ font อื่นก็ยังใช้ Sarabun (จดใน FLAG ถ้า mockup ตั้งใจใช้ font อื่นจริง).
 
 ### 5. 🛑 นำ FLAG list ให้ user ตัดสิน — ก่อนเขียนโค้ด
 ```
@@ -63,7 +63,7 @@ Developer copy theme file ที่ ux ชี้ แล้วปรับ layout
 | "Base: comment ไว้แล้ว จะใช้ arbitrary value ก็ได้" | Base: + arbitrary = ยังละเมิด Hard Rule 7 (บทเรียน v6/v7) |
 | "component render ผ่าน = ตรง mockup แล้ว" | render-pass ≠ fidelity; ต้อง side-by-side + computed-value เทียบจริง |
 | "ดูภาพ mockup แล้วกะเอาน่าจะ ~16px" | อ่านค่าจริงจาก CSS mockup ห้ามกะจากภาพ |
-| "mockup ใช้ Inter ก็ใช้ Inter" | Anuphan เท่านั้น (Hard Rule 5) — font อื่นใน mockup = FLAG |
+| "mockup ใช้ Inter ก็ใช้ Inter" | Sarabun เท่านั้น (Hard Rule 5) — font อื่นใน mockup = FLAG |
 
 ## Reference (deep)
 - Theme-copy + Base: line → skill `ui-theme-sourcing`

@@ -15,7 +15,7 @@
  */
 
 import Link from 'next/link'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { getT } from '@/i18n/server'
 import { fmt } from '@/i18n/fmt'
 import { thaiDayKey } from '@/lib/format-date'

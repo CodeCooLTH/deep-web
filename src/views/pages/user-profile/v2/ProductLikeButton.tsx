@@ -3,7 +3,7 @@
 import { useTransition } from 'react'
 
 import Box from '@mui/material/Box'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 /**
  * ปุ่มถูกใจสินค้า (CR 2026-08-11)

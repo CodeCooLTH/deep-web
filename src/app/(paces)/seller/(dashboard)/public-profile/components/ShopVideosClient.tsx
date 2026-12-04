@@ -38,7 +38,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 
 import { pacesToast } from '@/lib/paces-toast'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'

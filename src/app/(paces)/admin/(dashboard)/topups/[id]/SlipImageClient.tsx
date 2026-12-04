@@ -6,7 +6,7 @@
  */
 'use client'
 
-import { Icon } from '@iconify/react'
+import { RawIcon as Icon } from '@/components/wrappers/Icon'
 import { useState } from 'react'
 
 import { formatBaht } from '@/lib/format-money'
